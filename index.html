@@ -66,13 +66,27 @@
     </figure>
 
     <article class="book-card">
-      <div class="book-cover" aria-label="Sample book cover">
-        <!-- VISUAL STORYTELLING 2026-12-02: the cover now opens with the
-             green-hillside reader photograph; the title sits on the
-             solid pine panel below it, never on the photo. -->
-        <img class="cover-photo" src="images/nature-v2/green-hill-valley-reader.jpg" alt="A reader on a green hillside, seen from behind, reading a book" width="2048" height="1152" decoding="async">
-        <span class="cover-title">Vocab<br>Savvy</span>
-        <span class="cover-sub">Sample Book</span>
+      <!-- 3D LIBRARY 2026-12-02: the sample book stands as a real 3D book
+           (CSS 3D transforms / perspective only — no WebGL) on a wooden
+           library shelf: front cover, spine, page edges and top pages,
+           with a subtle pull-out on hover. All 3D motion is off under
+           prefers-reduced-motion, and with 3D unsupported the flat cover
+           still shows (see styles.css @supports fallback). -->
+      <div class="shelf-scene" role="img" aria-label="Vocab Savvy sample book standing on a wooden library shelf">
+        <div class="shelf-backdrop" aria-hidden="true"></div>
+        <div class="book3d">
+          <div class="book3d__face book3d__face--back" aria-hidden="true"></div>
+          <div class="book3d__face book3d__face--spine" aria-hidden="true"><span>Vocab&nbsp;Savvy</span></div>
+          <div class="book3d__face book3d__face--pages" aria-hidden="true"></div>
+          <div class="book3d__face book3d__face--top" aria-hidden="true"></div>
+          <div class="book3d__face book3d__face--front">
+            <img class="cover-photo" src="images/nature-v2/green-hill-valley-reader.jpg" alt="" width="2048" height="1152" decoding="async">
+            <span class="cover-title">Vocab<br>Savvy</span>
+            <span class="cover-sub">Sample Book</span>
+          </div>
+        </div>
+        <div class="shelf-shadow" aria-hidden="true"></div>
+        <div class="shelf" aria-hidden="true"></div>
       </div>
       <div class="book-info">
         <h1>Vocab Savvy — Sample Book</h1>
@@ -136,6 +150,21 @@
   <section id="view-checkout" class="view" hidden>
     <div class="demo-banner demo-banner-inline">⚠ DEMO — আসল পেমেন্ট না / This is a DEMO — no real payment</div>
     <h2>Checkout / চেকআউট</h2> <!-- was a second h1; one h1 per page -->
+    <!-- 3D LIBRARY 2026-12-02: the book opens as the checkout view
+         appears — the two pages swing open (500ms, transform only;
+         instantly open under prefers-reduced-motion). CSS only; the
+         demo flow in app.js is unchanged. -->
+    <div class="shelf-scene shelf-scene--checkout">
+      <div class="shelf-backdrop shelf-backdrop--room" aria-hidden="true"></div>
+      <div class="open-book" role="img" aria-label="The Vocab Savvy sample book opening for the demo checkout">
+        <div class="open-book__cover" aria-hidden="true"></div>
+        <div class="open-book__page open-book__page--left" aria-hidden="true"></div>
+        <div class="open-book__page open-book__page--right" aria-hidden="true"><span class="open-book__title">Vocab<br>Savvy</span></div>
+      </div>
+      <div class="shelf-shadow" aria-hidden="true"></div>
+      <div class="shelf" aria-hidden="true"></div>
+    </div>
+    <p class="open-book-caption">Your demo copy opens here — checkout only, no real order, no book unlock.</p>
     <figure class="view-band">
       <img src="images/nature-v2/glacier-ice-detail.jpg" alt="Close detail of glacier ice at first light — deep blue crevasses" loading="lazy" width="2048" height="1152">
       <figcaption>Glacier ice at first light</figcaption>
