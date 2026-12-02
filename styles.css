@@ -8,6 +8,10 @@
    views, no identifiable faces).
    LIVE feel: gentle hero drift + soft fade-in, transform/opacity only,
    ALL motion off under prefers-reduced-motion.
+   3D LIBRARY 2026-12-02: the sample book stands as a real CSS-3D book
+   on a wooden shelf (front cover, spine, page edges, top pages; subtle
+   hover pull-out) and opens its pages on the checkout view. No WebGL,
+   no JS, transform/opacity only, flat-cover fallback without 3D.
    BUTTON-SYSTEM 2026-12-02: one button system — primary (filled pine),
    secondary (outline), ghost (text), danger (red outline); sizes sm/md/lg
    with fixed heights; exactly one primary per screen/section; hover lift,
@@ -255,36 +259,196 @@ main { width: 100%; max-width: var(--measure); margin: 0 auto; padding: 40px 20p
 @media (hover: hover) {
   .book-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lift); }
 }
-.book-cover {
-  width: 148px; max-width: 100%; height: 208px; flex: none;
+/* ---------- 3D LIBRARY (2026-12-02) — a lighter 3D touch ----------
+   The sample book stands as a real 3D book on a wooden library shelf.
+   CSS 3D transforms / perspective only — no WebGL, no JS. All motion is
+   transform/opacity only (250ms hover pull-out, 500ms page opening);
+   the prefers-reduced-motion kill-switch at the end of this file turns
+   every bit of it off, and the @supports fallback below keeps a clean
+   flat cover where 3D transforms are unsupported. Book geometry:
+   148px wide x 208px tall x 28px deep (half-depth 14px). */
+.shelf-scene {
+  position: relative;
+  width: 264px; max-width: 100%; flex: none;
+  padding: 18px 12px 0;
+  perspective: 900px;
+  background: linear-gradient(180deg, #eef3f5 0%, #f7f5ef 100%);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+.shelf-scene--checkout { margin: 0 auto 4px; }
+/* Photo backdrops inside the shelf vignettes (generated library images,
+   2026-12-02): the book stands among other book spines on the book
+   view, and opens in the library room on checkout. A pale ivory veil
+   keeps each photo calm and the book the focal point; no text ever sits
+   on the photo — the book faces are opaque. */
+.shelf-backdrop {
+  position: absolute; inset: 0;
+  border-radius: 15px 15px 0 0;
+  background:
+    linear-gradient(180deg, rgba(247, 245, 239, 0.45), rgba(247, 245, 239, 0.15)),
+    url("images/library-3d/book-spines-row.jpg") center 30% / cover;
+}
+.shelf-backdrop--room {
+  background:
+    linear-gradient(180deg, rgba(247, 245, 239, 0.55), rgba(247, 245, 239, 0.30)),
+    url("images/library-3d/library-room-hero.jpg") center 30% / cover;
+}
+.book3d {
+  position: relative;
+  width: 148px; height: 208px;
+  margin: 0 auto;
+  transform-style: preserve-3d;
+  transform: rotateY(-18deg);
+  transition: transform 250ms ease;
+}
+@media (hover: hover) {
+  /* Subtle pull-out: the book slides a little toward the reader. */
+  .shelf-scene:hover .book3d { transform: rotateY(-10deg) translateZ(16px) translateY(-4px); }
+}
+.book3d__face { position: absolute; }
+.book3d__face--front {
+  left: 0; top: 0; width: 148px; height: 208px;
+  transform: translateZ(14px);
   background:
     linear-gradient(160deg, rgba(10, 42, 32, 0.96), rgba(15, 61, 46, 0.95)),
     var(--pine-deep);
   color: #f4f7f3;
   border-radius: 6px 14px 14px 6px;
   display: flex; flex-direction: column;
-  align-items: center; justify-content: center; gap: 10px;
+  align-items: center; justify-content: flex-end; gap: 10px;
   border-left: 6px solid var(--amber-line);
-  text-align: center; padding: 14px;
-  box-shadow: 0 14px 28px rgba(15, 61, 46, 0.28);
-  position: relative;
+  text-align: center; padding: 14px; padding-bottom: 20px;
   overflow: hidden;
 }
 /* faint ice-blue horizon line on the cover only — never behind body text.
    It sits exactly on the seam between the cover photo (top 84px) and the
    solid pine title panel below it (cover height 208px, so 208 − 84 = 124). */
-.book-cover::after {
+.book3d__face--front::after {
   content: "";
   position: absolute; left: 0; right: 0; bottom: 124px; height: 1px;
   background: rgba(227, 238, 245, 0.45);
 }
+.book3d__face--back {
+  left: 0; top: 0; width: 148px; height: 208px;
+  transform: rotateY(180deg) translateZ(14px);
+  background: linear-gradient(160deg, #0a2a20, #0f3d2e);
+  border-radius: 14px 6px 6px 14px;
+}
+.book3d__face--spine {
+  left: 0; top: 0; width: 28px; height: 208px;
+  transform: translateX(-14px) rotateY(-90deg);
+  background: linear-gradient(180deg, #0d2921, #123a2c);
+  border-right: 1px solid rgba(232, 200, 126, 0.5);
+  display: flex; align-items: center; justify-content: center;
+}
+.book3d__face--spine span {
+  writing-mode: vertical-rl;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 0.8rem; letter-spacing: 0.18em; text-transform: uppercase;
+  color: #e8c87e; white-space: nowrap;
+}
+.book3d__face--pages {
+  left: 0; top: 0; width: 28px; height: 208px;
+  transform: translateX(134px) rotateY(90deg);
+  background: repeating-linear-gradient(90deg, #fbfaf5 0 2px, #e3ddd0 2px 3px);
+}
+.book3d__face--top {
+  left: 0; top: 0; width: 148px; height: 28px;
+  transform: translateY(-14px) rotateX(90deg);
+  background: repeating-linear-gradient(90deg, #fbfaf5 0 2px, #e3ddd0 2px 3px);
+}
+/* Soft contact shadow pooling where the book meets the shelf — it
+   overlaps the book/shelf seam (book bottom sits on the shelf top). */
+.shelf-shadow {
+  position: absolute; left: 50%; bottom: 10px;
+  width: 170px; height: 12px;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(13, 41, 33, 0.30), rgba(13, 41, 33, 0) 70%);
+  pointer-events: none;
+}
+.shelf {
+  height: 14px; margin: 0 -12px;
+  /* Real wood grain (generated 2026-12-02); the gradient underneath is
+     the fallback if the photo cannot load. */
+  background:
+    url("images/library-3d/wood-shelf-texture.jpg") center / cover,
+    linear-gradient(180deg, #b98a63 0%, #96704a 45%, #7a5738 100%);
+  border-top: 2px solid #cfa87e;
+  border-radius: 0 0 15px 15px;
+  box-shadow: 0 6px 12px rgba(13, 41, 33, 0.18);
+}
+/* ---------- Open book (checkout view) ----------
+   The book opens as the checkout view appears: the two cream pages
+   swing from flat to open (500ms ease-out, transform only). The
+   animation restarts whenever the hidden view is shown; under
+   prefers-reduced-motion it is off and the pages render open. */
+.open-book {
+  position: relative;
+  width: 200px; height: 138px;
+  margin: 0 auto;
+  transform-style: preserve-3d;
+  transform: rotateX(6deg);
+}
+.open-book__cover {
+  position: absolute; inset: -6px -8px;
+  background: linear-gradient(160deg, #0a2a20, #0f3d2e);
+  border-radius: 4px 10px 10px 4px;
+  border-left: 4px solid var(--amber-line);
+  box-shadow: 0 10px 22px rgba(15, 61, 46, 0.25);
+}
+.open-book__page {
+  position: absolute; top: 0; bottom: 0; width: 50%;
+  background:
+    repeating-linear-gradient(180deg, transparent 0 11px, rgba(27, 42, 36, 0.16) 11px 12px),
+    #fdfcf7;
+  box-shadow: 0 4px 10px rgba(13, 41, 33, 0.12);
+}
+.open-book__page--left {
+  left: 0; transform-origin: 100% 50%;
+  transform: rotateY(24deg);
+  animation: open-book-left 500ms ease-out both;
+}
+.open-book__page--right {
+  right: 0; transform-origin: 0% 50%;
+  transform: rotateY(-24deg);
+  animation: open-book-right 500ms ease-out both;
+}
+@keyframes open-book-left { from { transform: rotateY(0deg); } to { transform: rotateY(24deg); } }
+@keyframes open-book-right { from { transform: rotateY(0deg); } to { transform: rotateY(-24deg); } }
+/* Centre gutter shadow where the two pages meet. */
+.open-book::after {
+  content: "";
+  position: absolute; left: 50%; top: 0; bottom: 0; width: 10px;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, rgba(13, 41, 33, 0), rgba(13, 41, 33, 0.18), rgba(13, 41, 33, 0));
+  pointer-events: none;
+}
+.open-book__title {
+  display: block;
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700; color: var(--pine);
+  font-size: 1rem; line-height: 1.25; text-align: center;
+  padding: 18px 8px 0;
+}
+.open-book-caption { text-align: center; color: var(--muted); font-size: 0.9rem; margin: 10px 0 22px; }
+/* No 3D support: the flat front cover (book view) and flat open pages
+   (checkout view) still show cleanly — nothing overlaps, nothing breaks. */
+@supports not (transform-style: preserve-3d) {
+  .book3d { transform: none; }
+  .book3d__face--back, .book3d__face--spine, .book3d__face--pages, .book3d__face--top { display: none; }
+  .book3d__face--front { transform: none; }
+  .open-book { transform: none; }
+  .open-book__cover { display: none; }
+  .open-book__page--left, .open-book__page--right { transform: none; animation: none; }
+}
 .cover-title { font-family: Georgia, serif; font-size: 1.45rem; font-weight: 700; line-height: 1.2; position: relative; z-index: 1; }
 .cover-sub { font-size: 0.78rem; color: #c3d6c8; letter-spacing: 0.14em; text-transform: uppercase; position: relative; z-index: 1; }
 /* VISUAL STORYTELLING 2026-12-02 — cover photo: the green-hillside
-   reader photograph fills the top of the cover; the title and imprint
-   sit on the solid pine panel below it, never on the photo. The photo
-   is decorative (alt="") — the cover's aria-label names it. */
-.book-cover { justify-content: flex-end; padding-bottom: 20px; }
+   reader photograph fills the top of the front face; the title and
+   imprint sit on the solid pine panel below it, never on the photo.
+   The photo is decorative (alt="") — the shelf scene's aria-label
+   names the book. */
 .cover-photo { position: absolute; left: 0; right: 0; top: 0; width: 100%; height: 84px; object-fit: cover; object-position: center 30%; display: block; border-bottom: 2px solid var(--amber-line); }
 /* ---------- Nature bands + mini strip (visual storytelling) ----------
    .view-band: one slim photo band per demo view (checkout = glacier,
