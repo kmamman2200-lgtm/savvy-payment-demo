@@ -43,6 +43,15 @@ followed by a demo success screen.
   `images/nature-v2/snow-peak-hiker-hero.jpg`. The earlier
   `images/misty-forest-hero.jpg` is kept in the repo but no longer used.
 - `app.js` — view switching and demo cart logic only (unchanged by DESIGN-V2)
+- 3D library touch (2026-12-02): the sample book stands as a real CSS-3D book
+  on a wooden shelf (front cover, spine, page edges, top pages; subtle hover
+  pull-out) and opens its pages when the checkout view appears. CSS 3D only —
+  no WebGL, no JS, transform/opacity only, all motion off under
+  `prefers-reduced-motion`, flat-cover fallback without 3D support.
+  Shelf vignettes use the generated library images in `images/library-3d/`:
+  `book-spines-row.jpg` (backdrop behind the book), `library-room-hero.jpg`
+  (backdrop behind the open book on checkout), `wood-shelf-texture.jpg`
+  (the shelf plank itself).
 - Buttons — one system (BUTTON-SYSTEM 2026-12-02): Primary filled deep pine,
   Secondary outline, Ghost text, Danger red outline; sizes Small 36px / Medium
   48px / Large 56px with fixed height, padding, font size and radius; exactly
