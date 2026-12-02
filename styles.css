@@ -1,0 +1,137 @@
+/* SAVVY Publications — SSLCommerz Demo Checkout (emerald / ivory) */
+:root {
+  --forest: #102b24;
+  --emerald: #174c3a;
+  --sage: #82988a;
+  --ivory: #f7f4ec;
+  --paper: #fcfbf7;
+  --ink: #202522;
+  --muted: #777b75;
+  --brass: #b49a68;
+  --border: #e7e3d9;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: var(--ivory);
+  color: var(--ink);
+  line-height: 1.55;
+}
+.demo-banner {
+  background: #b45309;
+  color: #fff;
+  text-align: center;
+  font-weight: 700;
+  padding: 10px 12px;
+  font-size: 0.95rem;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.demo-banner-inline { position: static; border-radius: 8px; margin-bottom: 16px; }
+main { max-width: 640px; margin: 0 auto; padding: 20px 16px 40px; }
+.brand { text-align: center; margin: 8px 0 24px; }
+.logo {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 2.2rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--forest);
+}
+.brand-sub { color: var(--emerald); font-weight: 600; letter-spacing: 0.08em; }
+.demo-tag {
+  background: #b45309; color: #fff; font-size: 0.7rem;
+  padding: 2px 8px; border-radius: 999px; vertical-align: middle;
+}
+.book-card {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  box-shadow: 0 2px 10px rgba(16, 43, 36, 0.06);
+}
+.book-cover {
+  width: 140px; height: 200px; flex: none;
+  background: linear-gradient(160deg, var(--forest), var(--emerald));
+  color: var(--ivory);
+  border-radius: 6px 12px 12px 6px;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 8px;
+  border-left: 6px solid var(--brass);
+  text-align: center; padding: 12px;
+}
+.cover-title { font-family: Georgia, serif; font-size: 1.4rem; font-weight: 700; line-height: 1.2; }
+.cover-sub { font-size: 0.8rem; color: var(--sage); letter-spacing: 0.1em; text-transform: uppercase; }
+.book-info { flex: 1; min-width: 220px; }
+.book-info h1 { font-family: Georgia, serif; color: var(--forest); margin: 0 0 8px; font-size: 1.4rem; }
+.book-desc { color: var(--muted); margin: 0 0 8px; }
+.book-meta { font-size: 0.9rem; color: var(--muted); margin: 0 0 12px; }
+.price { font-size: 1.8rem; font-weight: 700; color: var(--emerald); margin: 0 0 16px; }
+.price-note { font-size: 0.9rem; color: var(--muted); font-weight: 400; }
+.actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.btn {
+  font: inherit; font-weight: 600; cursor: pointer;
+  border-radius: 10px; padding: 12px 20px; border: 1px solid transparent;
+}
+.btn-primary { background: var(--emerald); color: #fff; }
+.btn-primary:hover { background: var(--forest); }
+.btn-secondary { background: transparent; color: var(--emerald); border-color: var(--emerald); }
+.btn-block { width: 100%; margin-top: 12px; }
+.btn-link { background: none; border: none; color: var(--muted); text-decoration: underline; padding: 8px; }
+.cart-box, .order-box {
+  background: var(--paper); border: 1px solid var(--border);
+  border-radius: 16px; padding: 20px; margin-top: 20px;
+}
+.cart-box h2, .order-box h2 { font-size: 1.1rem; color: var(--forest); margin: 0 0 12px; }
+.cart-row { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px dashed var(--border); }
+.cart-row:last-child { border-bottom: none; }
+.cart-total { font-weight: 700; color: var(--emerald); }
+.note { color: var(--muted); font-size: 0.9rem; margin-top: 16px; }
+h1 { font-family: Georgia, serif; color: var(--forest); }
+.field-label { display: block; font-weight: 600; margin: 14px 0 4px; }
+input[type="text"], input[type="email"] {
+  width: 100%; padding: 12px; font: inherit;
+  border: 1px solid var(--border); border-radius: 10px; background: #fff;
+}
+input[readonly] { background: #f3f1ea; color: var(--ink); }
+.field-row { display: flex; gap: 12px; }
+.field-row > div { flex: 1; }
+.gateway-card {
+  background: #fff; border: 1px solid var(--border);
+  border-radius: 16px; padding: 24px 20px; margin-top: 8px;
+  box-shadow: 0 2px 12px rgba(16, 43, 36, 0.08);
+}
+.gateway-head { text-align: center; margin-bottom: 12px; }
+.gateway-logo { font-size: 1.6rem; font-weight: 800; color: #0b6e4f; letter-spacing: 0.02em; }
+.gateway-sub { color: var(--muted); font-size: 0.9rem; }
+.gateway-merchant, .gateway-amount { text-align: center; margin: 6px 0; }
+.tabs { display: flex; gap: 8px; margin: 16px 0; }
+.tab {
+  flex: 1; padding: 10px; font: inherit; font-weight: 600;
+  background: var(--ivory); border: 1px solid var(--border);
+  border-radius: 10px; cursor: pointer; color: var(--ink);
+}
+.tab.active { background: var(--emerald); color: #fff; border-color: var(--emerald); }
+.test-label {
+  background: #fef3c7; color: #92400e; font-weight: 700;
+  padding: 8px 12px; border-radius: 8px; font-size: 0.9rem;
+}
+.success-banner {
+  background: var(--forest); color: var(--ivory);
+  border-radius: 16px; padding: 28px 20px; text-align: center;
+  border: 3px solid var(--brass);
+}
+.success-big { font-size: 1.8rem; font-weight: 800; letter-spacing: 0.03em; margin-bottom: 12px; }
+.success-line { font-size: 1.05rem; margin: 6px 0; }
+.success-line-en { color: var(--sage); font-size: 0.95rem; margin: 6px 0; }
+footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 20px 16px 32px; }
+.view[hidden] { display: none; }
+@media (max-width: 480px) {
+  .book-card { flex-direction: column; align-items: center; text-align: center; }
+  .book-info { text-align: left; width: 100%; }
+  .success-big { font-size: 1.4rem; }
+}
