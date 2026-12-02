@@ -248,6 +248,12 @@ main { width: 100%; max-width: var(--measure); margin: 0 auto; padding: 40px 20p
   flex-wrap: wrap;
   box-shadow: var(--shadow-soft);
   min-width: 0;
+  /* Quiet hover lift (transform/opacity only, 250ms) — the card rises
+     2px and deepens its shadow, so the focal card feels alive. */
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+@media (hover: hover) {
+  .book-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lift); }
 }
 .book-cover {
   width: 148px; max-width: 100%; height: 208px; flex: none;
@@ -351,7 +357,9 @@ main { width: 100%; max-width: var(--measure); margin: 0 auto; padding: 40px 20p
 /* Button rows: clean grid, equal gaps, shared baseline. */
 .actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
 .btn:focus-visible, .tab:focus-visible, input:focus-visible {
-  outline: 3px solid rgba(15, 61, 46, 0.45);
+  /* Solid pine: the old 45%-opacity outline blended to #91A69D = 2.49:1
+     on paper, below the 3:1 minimum for a focus indicator. Solid pine is 11.74:1. */
+  outline: 3px solid var(--pine);
   outline-offset: 2px;
 }
 
@@ -428,7 +436,11 @@ input[readonly] { background: var(--ice-soft); color: var(--ink); }
   background: transparent; border: 1px solid transparent;
   border-radius: 999px; cursor: pointer; color: var(--ink);
   overflow-wrap: anywhere; white-space: normal; line-height: 1.3;
+  /* Segmented-tab switch: the active fill eases in over 200ms instead
+     of snapping, so the gateway choice feels answered. */
+  transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
 }
+.tab:active { transform: scale(0.98); }
 .tab.active { background: var(--pine); color: #fff; box-shadow: 0 4px 10px rgba(15, 61, 46, 0.22); }
 .test-label {
   background: var(--amber-bg); color: var(--amber-text); font-weight: 700;
@@ -446,6 +458,24 @@ input[readonly] { background: var(--ice-soft); color: var(--ink); }
   position: relative; overflow: hidden;
 }
 .success-big { font-size: 1.8rem; font-weight: 800; letter-spacing: 0.03em; margin-bottom: 12px; position: relative; z-index: 1; overflow-wrap: anywhere; }
+/* Animated success check — drawn in pure CSS (no emoji, no character):
+   a white-ringed disc on the pine banner with a white check that pops
+   in (transform/opacity only, 250ms) when the success view appears. */
+.success-check {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 34px; height: 34px; flex: none; vertical-align: -7px;
+  border-radius: 50%; border: 2px solid #fff;
+  background: rgba(255, 255, 255, 0.16); margin-right: 10px;
+  animation: success-pop 250ms ease both;
+}
+.success-check::before {
+  content: ""; width: 8px; height: 15px;
+  border-right: 3px solid #fff; border-bottom: 3px solid #fff;
+  transform: rotate(45deg) translate(-1px, -2px);
+  animation: success-check-draw 250ms ease both;
+}
+@keyframes success-pop { from { opacity: 0; transform: scale(0.6); } to { opacity: 1; transform: scale(1); } }
+@keyframes success-check-draw { from { opacity: 0; transform: rotate(45deg) translate(-1px, -2px) scale(0.4); } to { opacity: 1; transform: rotate(45deg) translate(-1px, -2px) scale(1); } }
 .success-line { font-size: 1.05rem; margin: 6px 0; position: relative; z-index: 1; overflow-wrap: anywhere; }
 .success-line-en { color: #c3d6c8; font-size: 0.95rem; margin: 6px 0; position: relative; z-index: 1; }
 
@@ -511,3 +541,53 @@ footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 2
   footer { padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px)); }
   main { padding-bottom: calc(48px + env(safe-area-inset-bottom, 0px)); }
 }
+
+/* Skip link (keyboard users): visible on focus, first in tab order. */
+.skip-link{position:absolute;left:1rem;top:-100%;z-index:200;background:#0f3d2e;color:#F4F7F3;padding:.75rem 1rem;border-radius:4px;font-weight:600;text-decoration:none}
+.skip-link:focus{top:.5rem;outline:3px solid #8a5a12;outline-offset:2px}
+
+/* ============================================================
+   MICRO-INTERACTIONS (2026-12-02, agent 6) — loading and
+   success feedback. Tasteful, fast (150–300ms), transform +
+   opacity only. Covered by the prefers-reduced-motion
+   kill-switch above: everything snaps to its final state.
+   ============================================================ */
+/* In-button loading state: disabled look + a 16px spinner, label
+   stays visible ("Processing demo payment…"). Apply `.btn-loading`
+   + `aria-busy="true"` + `disabled` while the demo payment runs. */
+.btn-loading { pointer-events: none; cursor: progress; }
+.btn-loading::before {
+  content: ""; width: 16px; height: 16px; flex: none; border-radius: 50%;
+  border: 2px solid currentColor; border-top-color: transparent; opacity: 0.85;
+  animation: pay-spin 0.8s linear infinite;
+}
+@keyframes pay-spin { to { transform: rotate(360deg); } }
+/* Toast — small confirmation for a real action ("Added to cart —
+   demo only"). Fixed bottom-centre, paper surface, pine left rule.
+   Slides up 8px + fades in over 250ms; `.toast--leaving` plays the
+   exit. Rendered by showToast() in app.js, role="status". */
+.toast {
+  position: fixed; left: 1rem; right: 1rem; bottom: 1.5rem; z-index: 130;
+  margin: 0 auto; max-width: 28rem; display: flex; align-items: flex-start; gap: 0.75rem;
+  background: var(--paper); color: var(--ink);
+  border: 1px solid var(--border); border-left: 3px solid var(--pine);
+  border-radius: 12px; box-shadow: var(--shadow-lift);
+  padding: 0.875rem 1rem; font-size: 0.95rem; line-height: 1.45;
+  animation: toast-in 250ms ease both;
+}
+.toast--success { border-left-color: #276b3f; }
+.toast--leaving { animation: toast-out 200ms ease both; }
+.toast-check {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 20px; height: 20px; flex: none; border-radius: 50%;
+  background: #276b3f; color: #fff;
+}
+.toast-check::before {
+  content: ""; width: 5px; height: 10px;
+  border-right: 2px solid #fff; border-bottom: 2px solid #fff;
+  transform: rotate(45deg) translate(-1px, -1px);
+  animation: toast-check-pop 200ms ease both;
+}
+@keyframes toast-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes toast-out { to { opacity: 0; transform: translateY(8px); } }
+@keyframes toast-check-pop { from { opacity: 0; transform: rotate(45deg) translate(-1px, -1px) scale(0.4); } to { opacity: 1; transform: rotate(45deg) translate(-1px, -1px) scale(1); } }
