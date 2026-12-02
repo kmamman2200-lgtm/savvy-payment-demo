@@ -26,12 +26,27 @@ followed by a demo success screen.
 ## Files
 
 - `index.html` — book page, checkout, demo gateway, and demo success views
-- `styles.css` — nature-wallpaper design (misty forest / soft botanical, cool deep
-  greens + misty sage + soft stone/ivory, delicate low-contrast leaf wallpaper,
-  emerald accent). Measured WCAG AA contrast: ink 14.60:1, muted 6.96:1,
-  emerald 8.77:1, white-on-forest 12.16:1, demo banner 9.37:1 — all pass 4.5:1.
-  No images folder exists in this site, so the wallpaper is CSS/SVG only.
-- `app.js` — view switching and demo cart logic only
+- `styles.css` — DESIGN-V2 (2026-12-02): very professional + clean, human feel.
+  Restrained cool palette — ice blue + deep pine + warm stone/ivory + sparing
+  warm amber accent; generous whitespace, strict grid, one clear focal point
+  per screen (the hero). Human nature imagery: reader on a hillside, hiker on
+  a snowy ridge, person by a mountain lake (silhouettes/back views, no faces).
+  LIVE feel: gentle hero drift + soft fade-in, transform/opacity only, all
+  motion off under `prefers-reduced-motion`. Readability first: measured WCAG
+  AA contrast — ink 14.45:1, muted 7.51:1, pine 11.74:1, white-on-pine 12.16:1,
+  demo banner 9.37:1, amber text 5.71:1 — all pass 4.5:1. All text sits on
+  solid surfaces, never on busy photo areas.
+- `images/misty-forest-hero.jpg` — hero photo (placeholder). **Gap:** the v2
+  nature images (`images/nature-v2/` — hills, ice/snow mountains, lakes, human
+  silhouettes) were not delivered yet, so the hero still uses the earlier misty
+  forest photo. Swap the hero `<img>` src when they land; no other change needed.
+- `app.js` — view switching and demo cart logic only (unchanged by DESIGN-V2)
+- Buttons — one system (BUTTON-SYSTEM 2026-12-02): Primary filled deep pine,
+  Secondary outline, Ghost text, Danger red outline; sizes Small 36px / Medium
+  48px / Large 56px with fixed height, padding, font size and radius; exactly
+  one primary per screen/section; hover lift, focus-visible ring, active press,
+  disabled muted; full-width stacked on mobile. Same action, same label and
+  same style everywhere ("← Back to Book" is Ghost on both screens).
 
 ## Live demo
 
