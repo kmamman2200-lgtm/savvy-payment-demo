@@ -1,4 +1,5 @@
 // SAVVY Publications — SSLCommerz DEMO checkout (client-side only, no real payment)
+// NATURE-WALLPAPER-REDESIGN 2026-12-02 — visuals only, demo flow unchanged.
 (function () {
   var cartAdded = false;
   var method = "card";
