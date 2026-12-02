@@ -31,14 +31,17 @@ amber hairline, warm ivory page, gold accents, Noto Serif Bengali display +
 Noto Sans Bengali UI. One page, one column — the cover whole and uncropped on
 the left, price + what you get on the right, name/email, one button.
 
-- The pay moment (Moment 3): Vocab Savvy cover whole, **৳250 BDT** large, three
+- The pay moment (Moment 3): Vocab Savvy cover whole, **৳250 BDT** large, five
   quiet ticks, two generous fields, one button **"Pay ৳250 with SSLCommerz"**,
   and the reassurance line underneath: "Next you'll see the demo gateway page.
   No real money will be taken — this is only a practice run."
-- The receipt feels like a gift: cover again, **"Your copy of Vocab Savvy is
+- The receipt feels like a gift: cover again, **"Thank you — your demo receipt is
   ready"**, quiet receipt rows, one **"Start reading"** button opening the free
-  SAVVY reader demo in a new tab. The receipt still says DEMO — no real money
-  was taken and the book was not unlocked.
+  SAVVY reader demo at the sample shelf (`#library`) in a new tab — tap "Open this
+  book" on the Vocab Savvy card to start reading the sample. A direct link into
+  the book is not possible in this static demo (the reader saves the sample under
+  a per-browser id), and the note under the button says so honestly. The receipt
+  still says DEMO — no real money was taken and the book was not unlocked.
 - Gone: the rust-red full-width DEMO bar and second DEMO banner, the glacier /
   hero / lake / warm-reading photos, the nature strip, the 3D shelf and the
   cropped open-book scene.
@@ -55,8 +58,12 @@ the left, price + what you get on the right, name/email, one button.
 - `index.html` — book page, checkout, demo gateway, and demo success views
 - `styles.css` — reader DESIGN v2 tokens (deep pine / warm ivory / gold)
 - `app.js` — view switching and demo cart logic only (demo flow unchanged)
-- `images/nature-v2/green-hill-valley-reader.jpg` — the Vocab Savvy cover photo,
-  shown whole inside the flat cover mock
+- `images/leaf-pattern.svg` — the leaf pattern on the real Vocab Savvy cover
+  (the cover itself is the reader's CSS-drawn portrait cover — pine, leaf
+  pattern, gold frame, 5:7; no landscape photo is used as a cover anywhere)
+- `favicon.svg` — SAVVY favicon drawn from the site's own pine/gold colours
+- `images/og/og-home.jpg` — Open Graph image (1200×630, copied from the reader
+  site's existing OG image), referenced by the OG + Twitter tags in `index.html`
 
 ## Live demo
 
