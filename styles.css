@@ -1,39 +1,59 @@
 /* ==========================================================================
    SAVVY Publications — SSLCommerz Demo Checkout
-   NATURE-WALLPAPER-REDESIGN 2026-12-02
-   Cool + smart + professional. Misty forest / soft botanical / leaf-canopy
-   wallpaper feel. Visual redesign only — demo flow and behaviour unchanged.
+   DESIGN-V2 2026-12-02 — "Very professional + clean, human, live"
+   Cool professional palette: ice blue + deep pine + warm stone/ivory,
+   sparing warm amber accent. Generous whitespace, strict grid, one clear
+   focal point per screen. Human nature imagery (reader on a hillside,
+   hiker on a snowy ridge, person by a mountain lake — silhouettes/back
+   views, no identifiable faces).
+   LIVE feel: gentle hero drift + soft fade-in, transform/opacity only,
+   ALL motion off under prefers-reduced-motion.
+   BUTTON-SYSTEM 2026-12-02: one button system — primary (filled pine),
+   secondary (outline), ghost (text), danger (red outline); sizes sm/md/lg
+   with fixed heights; exactly one primary per screen/section; hover lift,
+   focus-visible ring, active press, disabled muted; full-width on mobile.
+   Visual redesign only — demo flow and behaviour unchanged (app.js untouched).
    --------------------------------------------------------------------------
    Contrast (measured, WCAG AA 4.5:1 for normal text):
-     ink #1C2B26 on paper #FDFEFD ......... 14.60:1
-     muted #4A5D54 on paper #FDFEFD .......  6.96:1
-     emerald #14543F on paper #FDFEFD .....  8.77:1
-     white on forest #0F3D2E .............. 12.16:1
-     white on emerald #14543F .............  8.86:1
+     ink #1B2A24 on paper #FCFBF7 ......... 14.45:1
+     muted #46564E on paper #FCFBF7 .......  7.51:1
+     pine #0F3D2E on paper #FCFBF7 ........ 11.74:1
+     white on pine #0F3D2E ................ 12.16:1
+     white on pine-deep #0A2A20 ........... 14.90:1 (approx, darker than pine)
      white on demo banner #7C2D12 .........  9.37:1
-     amber #92400E on #FEF3C7 .............  6.37:1
-   The leaf wallpaper sits at ~6% opacity and only on the page background;
-   all text sits on solid paper cards, never on the pattern itself.
+     amber #8A5A12 on paper #FCFBF7 .......  5.71:1
+     amber #92400E on amber-bg #FEF3C7 ....  6.37:1
+     pine #123B2E on ice #E3EEF5 .......... 10.54:1
+     muted #46564E on ice #E3EEF5 .........  6.59:1
+   All text sits on solid surfaces (paper / ice / pine), never on a busy
+   photo area. The hero photo carries no text on it at all — its caption
+   is a solid ivory card overlapping the frame's lower edge.
+   IMAGE GAP (2026-12-02): images/nature-v2/ (hills, snowy ridge, mountain
+   lake, human silhouettes) was not delivered yet. The hero currently uses
+   the existing images/misty-forest-hero.jpg as a placeholder. When the
+   v2 images land, swap the hero <img> src and update this note.
    ========================================================================== */
 :root {
-  --forest: #0f3d2e;        /* deep cool forest green */
-  --emerald: #14543f;       /* rich emerald accent */
-  --pine: #1b5e4b;
-  --sage: #5f7268;          /* text-safe sage (5.07:1 on paper) */
-  --mist: #eaf0eb;          /* misty sage wash */
-  --mist-soft: #f4f7f3;     /* soft stone-ivory page */
-  --paper: #fdfefd;         /* card paper */
-  --ink: #1c2b26;           /* near-black green ink */
-  --muted: #4a5d54;         /* muted text, AA-safe */
-  --brass: #7a5c2e;         /* deep brass, AA-safe */
-  --border: #dde5de;        /* cool stone-green border */
-  --border-soft: #e9ebe6;
+  --pine: #0f3d2e;          /* deep pine */
+  --pine-deep: #0a2a20;     /* deeper pine for gradients */
+  --pine-soft: #123b2e;     /* pine for text on ice */
+  --ice: #e3eef5;           /* ice blue wash */
+  --ice-soft: #eaf2f7;      /* pale ice */
+  --paper: #fcfbf7;         /* warm stone/ivory card paper */
+  --stone: #f1eee6;         /* warm stone page wash */
+  --ink: #1b2a24;           /* near-black pine ink */
+  --muted: #46564e;         /* muted text, AA-safe */
+  --amber: #8a5a12;         /* warm amber, AA-safe on paper — sparing accent */
+  --amber-line: #b07d2b;    /* decorative amber rule only, never text */
+  --border: #d9e2e4;        /* cool stone-blue border */
+  --border-soft: #e8eae4;
   --banner-bg: #7c2d12;     /* deep amber-brown demo banner */
   --amber-bg: #fef3c7;
   --amber-text: #92400e;
   --shadow-soft: 0 1px 2px rgba(15, 61, 46, 0.05), 0 12px 32px rgba(15, 61, 46, 0.08);
   --shadow-lift: 0 2px 4px rgba(15, 61, 46, 0.06), 0 20px 44px rgba(15, 61, 46, 0.12);
   --radius: 20px;
+  --measure: 720px;
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
@@ -41,23 +61,10 @@ body {
   margin: 0;
   font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
   color: var(--ink);
-  line-height: 1.6;
+  line-height: 1.65;
   background:
-    radial-gradient(720px 420px at 85% -5%, rgba(184, 205, 192, 0.55), rgba(184, 205, 192, 0) 70%),
-    radial-gradient(640px 460px at -10% 30%, rgba(214, 228, 218, 0.6), rgba(214, 228, 218, 0) 70%),
-    linear-gradient(180deg, #eef3ee 0%, var(--mist-soft) 34%, #eef2ec 100%);
+    linear-gradient(180deg, var(--ice-soft) 0%, var(--stone) 46%, var(--ice-soft) 100%);
   background-attachment: fixed;
-}
-/* Delicate leaf / branch wallpaper — low contrast, page background only. */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  opacity: 0.055;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280' viewBox='0 0 280 280'%3E%3Cg fill='none' stroke='%2314533F' stroke-width='1.1' stroke-linecap='round'%3E%3Cpath d='M52 252 C 70 196, 62 148, 96 102'/%3E%3Cpath d='M206 262 C 220 214, 214 176, 238 138'/%3E%3Cpath d='M150 60 C 158 96, 156 128, 142 160'/%3E%3C/g%3E%3Cg fill='%2314533F'%3E%3Cpath d='M96 102 C 84 84, 88 62, 108 52 C 118 70, 114 92, 96 102 Z'/%3E%3Cpath d='M78 150 C 60 140, 52 120, 64 104 C 80 112, 88 132, 78 150 Z'/%3E%3Cpath d='M88 196 C 70 190, 60 172, 70 156 C 86 162, 94 180, 88 196 Z'/%3E%3Cpath d='M238 138 C 228 120, 232 98, 250 88 C 260 106, 256 128, 238 138 Z'/%3E%3Cpath d='M222 196 C 206 186, 200 166, 212 150 C 226 158, 232 178, 222 196 Z'/%3E%3Cpath d='M142 160 C 128 146, 128 124, 144 112 C 156 126, 156 148, 142 160 Z'/%3E%3Cpath d='M152 96 C 140 82, 142 60, 158 50 C 168 64, 166 86, 152 96 Z'/%3E%3C/g%3E%3C/svg%3E");
-  background-size: 280px 280px;
 }
 header, main, footer { position: relative; z-index: 1; }
 
@@ -68,35 +75,42 @@ header, main, footer { position: relative; z-index: 1; }
   text-align: center;
   font-weight: 700;
   letter-spacing: 0.01em;
-  padding: 11px 14px;
+  padding: 12px 14px;
   font-size: 0.95rem;
   position: sticky;
   top: 0;
   z-index: 10;
   box-shadow: 0 2px 10px rgba(124, 45, 18, 0.25);
 }
-.demo-banner-inline { position: static; border-radius: 12px; margin-bottom: 20px; box-shadow: none; }
+.demo-banner-inline { position: static; border-radius: 12px; margin-bottom: 24px; box-shadow: none; }
 
-main { max-width: 680px; margin: 0 auto; padding: 28px 18px 48px; }
+main { max-width: var(--measure); margin: 0 auto; padding: 40px 20px 64px; }
 
-/* ---------- Brand ---------- */
-.brand { text-align: center; margin: 12px 0 28px; }
-.brand-leaf { display: block; margin: 0 auto 10px; color: var(--emerald); opacity: 0.85; }
+/* ---------- Soft fade-in on view switch (opacity + transform only) ---------- */
+.view { animation: fade-up 0.45s ease both; }
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- Brand (compact, so the hero is the one focal point) ---------- */
+.brand { text-align: center; margin: 4px 0 32px; }
+.brand-leaf { display: block; margin: 0 auto 10px; color: var(--pine); opacity: 0.85; }
 .logo {
   font-family: Georgia, "Times New Roman", serif;
-  font-size: 2.35rem;
+  font-size: 2.3rem;
   font-weight: 700;
   letter-spacing: 0.14em;
-  color: var(--forest);
+  color: var(--pine);
   line-height: 1.1;
 }
-.brand-sub { color: var(--emerald); font-weight: 600; letter-spacing: 0.1em; margin-top: 4px; }
+.brand-sub { color: var(--pine-soft); font-weight: 600; letter-spacing: 0.1em; margin-top: 4px; }
 .brand-eyebrow {
   margin: 10px 0 0;
   font-size: 0.78rem;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--sage);
+  color: var(--muted);
   font-weight: 600;
 }
 .demo-tag {
@@ -105,114 +119,202 @@ main { max-width: 680px; margin: 0 auto; padding: 28px 18px 48px; }
   letter-spacing: 0.08em;
 }
 
+/* ---------- Hero — the one focal point of the book screen ---------- */
+.hero { margin: 0 0 36px; }
+.hero-frame {
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+  border: 1px solid var(--border);
+  aspect-ratio: 3 / 1;
+  background: var(--ice);
+}
+.hero-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Gentle LIVE drift: slow scale, transform only. */
+  animation: hero-drift 36s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@keyframes hero-drift {
+  from { transform: scale(1) translateY(0); }
+  to { transform: scale(1.06) translateY(-6px); }
+}
+/* Caption card: solid ivory, text never sits on the photo itself. */
+.hero-card {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--shadow-soft);
+  padding: 22px 26px;
+  margin: -34px 24px 0;
+  position: relative;
+  z-index: 1;
+  text-align: center;
+}
+.hero-eyebrow {
+  margin: 0 0 8px;
+  font-size: 0.76rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--amber);
+  font-weight: 700;
+}
+.hero-title {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.55rem;
+  line-height: 1.3;
+  color: var(--pine);
+  margin: 0 0 4px;
+  font-weight: 700;
+}
+/* Sparing warm amber accent: one short rule under the hero title. */
+.hero-title::after {
+  content: "";
+  display: block;
+  width: 44px;
+  height: 3px;
+  background: var(--amber-line);
+  border-radius: 2px;
+  margin: 12px auto 0;
+}
+.hero-line { color: var(--muted); margin: 12px 0 0; font-size: 0.96rem; }
+
 /* ---------- Cards ---------- */
 .book-card {
   background: var(--paper);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 26px;
+  padding: 30px;
   display: flex;
-  gap: 24px;
+  gap: 28px;
   flex-wrap: wrap;
   box-shadow: var(--shadow-soft);
 }
 .book-cover {
   width: 148px; height: 208px; flex: none;
   background:
-    linear-gradient(160deg, rgba(15, 61, 46, 0.92), rgba(20, 84, 63, 0.94)),
-    #0f3d2e;
+    linear-gradient(160deg, rgba(10, 42, 32, 0.96), rgba(15, 61, 46, 0.95)),
+    var(--pine-deep);
   color: #f4f7f3;
   border-radius: 6px 14px 14px 6px;
   display: flex; flex-direction: column;
   align-items: center; justify-content: center; gap: 10px;
-  border-left: 6px solid #a98d5f;
+  border-left: 6px solid var(--amber-line);
   text-align: center; padding: 14px;
   box-shadow: 0 14px 28px rgba(15, 61, 46, 0.28);
   position: relative;
   overflow: hidden;
 }
-/* faint leaf motif on the cover only — never behind body text */
+/* faint ice-blue horizon line on the cover only — never behind body text */
 .book-cover::after {
   content: "";
-  position: absolute; inset: 0;
-  opacity: 0.14;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='%23ffffff'%3E%3Cpath d='M60 92 C 48 78, 50 58, 66 48 C 76 62, 74 82, 60 92 Z'/%3E%3Cpath d='M34 58 C 26 48, 28 34, 40 28 C 48 38, 46 52, 34 58 Z'/%3E%3C/g%3E%3C/svg%3E");
-  background-size: 120px 120px;
+  position: absolute; left: 0; right: 0; bottom: 34px; height: 1px;
+  background: rgba(227, 238, 245, 0.45);
 }
 .cover-title { font-family: Georgia, serif; font-size: 1.45rem; font-weight: 700; line-height: 1.2; position: relative; z-index: 1; }
 .cover-sub { font-size: 0.78rem; color: #c3d6c8; letter-spacing: 0.14em; text-transform: uppercase; position: relative; z-index: 1; }
 .book-info { flex: 1; min-width: 230px; }
-.book-info h1 { font-family: Georgia, serif; color: var(--forest); margin: 0 0 8px; font-size: 1.45rem; line-height: 1.3; }
-.book-desc { color: var(--muted); margin: 0 0 10px; }
-.book-meta { font-size: 0.9rem; color: var(--muted); margin: 0 0 14px; }
-.price { font-size: 1.9rem; font-weight: 700; color: var(--emerald); margin: 0 0 18px; letter-spacing: -0.01em; }
+.book-info h1 { font-family: Georgia, serif; color: var(--pine); margin: 0 0 10px; font-size: 1.45rem; line-height: 1.3; }
+.book-desc { color: var(--muted); margin: 0 0 12px; }
+.book-meta { font-size: 0.9rem; color: var(--muted); margin: 0 0 16px; }
+.price { font-size: 1.9rem; font-weight: 700; color: var(--pine); margin: 0 0 20px; letter-spacing: -0.01em; }
 .price-note { font-size: 0.9rem; color: var(--muted); font-weight: 400; }
 .actions { display: flex; gap: 10px; flex-wrap: wrap; }
 
-/* ---------- Buttons ---------- */
+/* ---------- Button system — BUTTON-SYSTEM 2026-12-02 ----------
+   One system, four variants, three sizes. Exactly one primary per
+   screen/section; everything else secondary, ghost or danger. No one-offs.
+   Sizes (fixed height / padding / font / radius, same everywhere):
+     sm: 36px / 0 16px / 0.875rem — md: 48px / 0 24px / 1rem (default)
+     lg: 56px / 0 28px / 1.05rem
+   Variants: primary = filled deep pine · secondary = pine outline ·
+   ghost = text only · danger = deep-red outline (cancel).
+   States: hover = subtle lift + darken · focus-visible = pine ring ·
+   active = press down · disabled = muted, no hover.
+   Tabs (.tab) are a separate segmented control, not action buttons. */
 .btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: 8px;
   font: inherit; font-weight: 600; cursor: pointer;
-  border-radius: 999px; padding: 13px 22px; border: 1px solid transparent;
-  transition: background 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+  border-radius: 999px; border: 1px solid transparent;
+  height: 48px; padding: 0 24px; font-size: 1rem; line-height: 1;
+  white-space: nowrap;
+  transition: background 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease, border-color 0.15s ease;
 }
-.btn-primary { background: var(--forest); color: #fff; box-shadow: 0 6px 16px rgba(15, 61, 46, 0.22); }
-.btn-primary:hover { background: #0a2e22; box-shadow: 0 8px 20px rgba(15, 61, 46, 0.28); }
-.btn-primary:active { transform: translateY(1px); }
-.btn-secondary { background: transparent; color: var(--emerald); border-color: var(--emerald); }
-.btn-secondary:hover { background: rgba(20, 84, 63, 0.07); }
+.btn--sm { height: 36px; padding: 0 16px; font-size: 0.875rem; }
+.btn--md { height: 48px; padding: 0 24px; font-size: 1rem; }
+.btn--lg { height: 56px; padding: 0 28px; font-size: 1.05rem; }
+.btn-primary { background: var(--pine); color: #fff; box-shadow: 0 6px 16px rgba(15, 61, 46, 0.22); }
+.btn-primary:hover { background: var(--pine-deep); box-shadow: 0 9px 20px rgba(15, 61, 46, 0.28); transform: translateY(-1px); }
+.btn-secondary { background: transparent; color: var(--pine-soft); border-color: var(--pine); }
+.btn-secondary:hover { background: rgba(15, 61, 46, 0.06); transform: translateY(-1px); }
+.btn-ghost { background: transparent; color: var(--pine-soft); border-color: transparent; text-decoration: underline; text-underline-offset: 3px; }
+.btn-ghost:hover { background: var(--ice); transform: translateY(-1px); }
+.btn-danger { background: transparent; color: #7c2d12; border-color: #7c2d12; }
+.btn-danger:hover { background: rgba(124, 45, 18, 0.06); transform: translateY(-1px); }
+.btn:active { transform: translateY(0); box-shadow: 0 3px 8px rgba(15, 61, 46, 0.18); }
+.btn:disabled, .btn[aria-disabled="true"] {
+  background: #dfe4e2; color: #6b7a72; border-color: transparent;
+  box-shadow: none; cursor: not-allowed; transform: none;
+}
+.btn:disabled:hover, .btn[aria-disabled="true"]:hover { background: #dfe4e2; transform: none; box-shadow: none; }
 .btn-block { width: 100%; margin-top: 14px; border-radius: 12px; }
-.btn-link { background: none; border: none; color: var(--muted); text-decoration: underline; padding: 10px; border-radius: 8px; }
-.btn-link:hover { color: var(--forest); }
+/* Button rows: clean grid, equal gaps, shared baseline. */
+.actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
 .btn:focus-visible, .tab:focus-visible, input:focus-visible {
-  outline: 3px solid rgba(20, 84, 63, 0.45);
+  outline: 3px solid rgba(15, 61, 46, 0.45);
   outline-offset: 2px;
 }
 
 /* ---------- Cart / order boxes ---------- */
 .cart-box, .order-box {
   background: var(--paper); border: 1px solid var(--border);
-  border-radius: var(--radius); padding: 24px; margin-top: 22px;
+  border-radius: var(--radius); padding: 26px; margin-top: 26px;
   box-shadow: var(--shadow-soft);
 }
-.cart-box h2, .order-box h2 { font-size: 1.12rem; color: var(--forest); margin: 0 0 12px; font-family: Georgia, serif; }
-.cart-row { display: flex; justify-content: space-between; gap: 14px; padding: 8px 0; border-bottom: 1px dashed var(--border-soft); }
+.cart-box h2, .order-box h2 { font-size: 1.12rem; color: var(--pine); margin: 0 0 12px; font-family: Georgia, serif; }
+.cart-row { display: flex; justify-content: space-between; gap: 14px; padding: 9px 0; border-bottom: 1px dashed var(--border-soft); }
 .cart-row:last-child { border-bottom: none; }
-.cart-total { font-weight: 700; color: var(--emerald); }
-.note { color: var(--muted); font-size: 0.9rem; margin-top: 18px; }
-h1 { font-family: Georgia, serif; color: var(--forest); line-height: 1.3; }
+.cart-total { font-weight: 700; color: var(--pine); }
+.note { color: var(--muted); font-size: 0.9rem; margin-top: 20px; }
+h1 { font-family: Georgia, serif; color: var(--pine); line-height: 1.3; }
 
 /* ---------- Forms ---------- */
-.field-label { display: block; font-weight: 600; margin: 16px 0 5px; color: var(--ink); }
+.field-label { display: block; font-weight: 600; margin: 18px 0 6px; color: var(--ink); }
 input[type="text"], input[type="email"] {
   width: 100%; padding: 13px 14px; font: inherit;
   border: 1px solid var(--border); border-radius: 12px; background: #fff; color: var(--ink);
 }
 input[type="text"]:focus, input[type="email"]:focus {
-  border-color: var(--emerald);
-  box-shadow: 0 0 0 3px rgba(20, 84, 63, 0.14);
+  border-color: var(--pine);
+  box-shadow: 0 0 0 3px rgba(15, 61, 46, 0.14);
   outline: none;
 }
-input[readonly] { background: var(--mist-soft); color: var(--ink); }
+input[readonly] { background: var(--ice-soft); color: var(--ink); }
 .field-row { display: flex; gap: 12px; }
 .field-row > div { flex: 1; }
 
 /* ---------- Gateway ---------- */
 .gateway-card {
   background: #fff; border: 1px solid var(--border);
-  border-radius: var(--radius); padding: 28px 24px; margin-top: 8px;
+  border-radius: var(--radius); padding: 30px 26px; margin-top: 8px;
   box-shadow: var(--shadow-soft);
 }
 .gateway-head { text-align: center; margin-bottom: 14px; }
-.gateway-logo { font-size: 1.65rem; font-weight: 800; color: var(--pine); letter-spacing: 0.01em; }
+.gateway-logo { font-size: 1.65rem; font-weight: 800; color: var(--pine-soft); letter-spacing: 0.01em; }
 .gateway-sub { color: var(--muted); font-size: 0.9rem; }
 .gateway-merchant, .gateway-amount { text-align: center; margin: 6px 0; }
-.tabs { display: flex; gap: 6px; margin: 18px 0; background: var(--mist); padding: 6px; border-radius: 999px; }
+.tabs { display: flex; gap: 6px; margin: 20px 0; background: var(--ice); padding: 6px; border-radius: 999px; }
 .tab {
-  flex: 1; padding: 11px; font: inherit; font-weight: 600;
+  flex: 1; height: 44px; display: inline-flex; align-items: center; justify-content: center;
+  padding: 0 12px; font: inherit; font-weight: 600;
   background: transparent; border: 1px solid transparent;
   border-radius: 999px; cursor: pointer; color: var(--ink);
 }
-.tab.active { background: var(--forest); color: #fff; box-shadow: 0 4px 10px rgba(15, 61, 46, 0.22); }
+.tab.active { background: var(--pine); color: #fff; box-shadow: 0 4px 10px rgba(15, 61, 46, 0.22); }
 .test-label {
   background: var(--amber-bg); color: var(--amber-text); font-weight: 700;
   padding: 9px 13px; border-radius: 10px; font-size: 0.9rem;
@@ -220,32 +322,36 @@ input[readonly] { background: var(--mist-soft); color: var(--ink); }
 
 /* ---------- Success ---------- */
 .success-banner {
-  background: linear-gradient(160deg, #0f3d2e, #14543f);
+  background: linear-gradient(160deg, var(--pine-deep), var(--pine));
   color: #fff;
-  border-radius: var(--radius); padding: 32px 22px; text-align: center;
+  border-radius: var(--radius); padding: 36px 24px; text-align: center;
   border: 1px solid rgba(255, 255, 255, 0.14);
+  border-top: 4px solid var(--amber-line);
   box-shadow: var(--shadow-soft);
   position: relative; overflow: hidden;
-}
-.success-banner::after {
-  content: "";
-  position: absolute; inset: 0; opacity: 0.1; pointer-events: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='%23ffffff'%3E%3Cpath d='M60 92 C 48 78, 50 58, 66 48 C 76 62, 74 82, 60 92 Z'/%3E%3C/g%3E%3C/svg%3E");
-  background-size: 120px 120px;
 }
 .success-big { font-size: 1.8rem; font-weight: 800; letter-spacing: 0.03em; margin-bottom: 12px; position: relative; z-index: 1; }
 .success-line { font-size: 1.05rem; margin: 6px 0; position: relative; z-index: 1; }
 .success-line-en { color: #c3d6c8; font-size: 0.95rem; margin: 6px 0; position: relative; z-index: 1; }
 
-footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 22px 16px 36px; }
+footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 24px 16px 40px; }
 .view[hidden] { display: none; }
 @media (max-width: 520px) {
-  main { padding: 20px 14px 40px; }
-  .book-card { flex-direction: column; align-items: center; text-align: center; padding: 22px 18px; }
+  main { padding: 28px 14px 48px; }
+  .book-card { flex-direction: column; align-items: center; text-align: center; padding: 24px 20px; }
   .book-info { text-align: left; width: 100%; }
+  /* Button rows stack full-width on mobile, same order, same gaps. */
+  .actions { flex-direction: column; align-items: stretch; }
+  .actions .btn { width: 100%; }
+  .hero-card { margin: -28px 12px 0; padding: 18px 18px; }
+  .hero-title { font-size: 1.35rem; }
   .success-big { font-size: 1.45rem; }
   .logo { font-size: 2rem; }
 }
+/* ALL motion off under prefers-reduced-motion. */
 @media (prefers-reduced-motion: reduce) {
-  * { transition: none !important; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }
