@@ -55,6 +55,13 @@
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
+/* RESPONSIVE-FIT 2026-12-02: page must fit the screen at 100% zoom and at
+   150-200% browser zoom, on mobile and PC. Real culprits fixed below
+   (nowrap buttons, 230px min-width, unshrinkable field-row, fixed cover);
+   overflow-x:clip on html/body is only a last-resort safety net. */
+html, body { overflow-x: clip; max-width: 100%; }
+img { max-width: 100%; height: auto; }
+svg { max-width: 100%; }
 body {
   margin: 0;
   font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
@@ -79,10 +86,11 @@ header, main, footer { position: relative; z-index: 1; }
   top: 0;
   z-index: 10;
   box-shadow: 0 2px 10px rgba(124, 45, 18, 0.25);
+  overflow-wrap: anywhere;
 }
 .demo-banner-inline { position: static; border-radius: 12px; margin-bottom: 24px; box-shadow: none; }
 
-main { max-width: var(--measure); margin: 0 auto; padding: 40px 20px 64px; }
+main { width: 100%; max-width: var(--measure); margin: 0 auto; padding: 40px 20px 64px; }
 
 /* ---------- Soft fade-in on view switch (opacity + transform only) ---------- */
 .view { animation: fade-up 0.45s ease both; }
@@ -130,6 +138,7 @@ main { max-width: var(--measure); margin: 0 auto; padding: 40px 20px 64px; }
 .hero-img {
   display: block;
   width: 100%;
+  max-width: 100%;
   height: 100%;
   object-fit: cover;
   /* Gentle LIVE drift: slow scale, transform only. */
@@ -151,6 +160,7 @@ main { max-width: var(--measure); margin: 0 auto; padding: 40px 20px 64px; }
   position: relative;
   z-index: 1;
   text-align: center;
+  min-width: 0; overflow-wrap: anywhere;
 }
 .hero-eyebrow {
   margin: 0 0 8px;
@@ -190,9 +200,10 @@ main { max-width: var(--measure); margin: 0 auto; padding: 40px 20px 64px; }
   gap: 28px;
   flex-wrap: wrap;
   box-shadow: var(--shadow-soft);
+  min-width: 0;
 }
 .book-cover {
-  width: 148px; height: 208px; flex: none;
+  width: 148px; max-width: 100%; height: 208px; flex: none;
   background:
     linear-gradient(160deg, rgba(10, 42, 32, 0.96), rgba(15, 61, 46, 0.95)),
     var(--pine-deep);
@@ -214,7 +225,9 @@ main { max-width: var(--measure); margin: 0 auto; padding: 40px 20px 64px; }
 }
 .cover-title { font-family: Georgia, serif; font-size: 1.45rem; font-weight: 700; line-height: 1.2; position: relative; z-index: 1; }
 .cover-sub { font-size: 0.78rem; color: #c3d6c8; letter-spacing: 0.14em; text-transform: uppercase; position: relative; z-index: 1; }
-.book-info { flex: 1; min-width: 230px; }
+/* CULPRIT FIX: was min-width:230px — wider than the card's inner width at
+   360px mobile / 200% zoom, forcing horizontal overflow. Now shrinks. */
+.book-info { flex: 1 1 0; min-width: 0; }
 .book-info h1 { font-family: Georgia, serif; color: var(--pine); margin: 0 0 10px; font-size: 1.45rem; line-height: 1.3; }
 .book-desc { color: var(--muted); margin: 0 0 12px; }
 .book-meta { font-size: 0.9rem; color: var(--muted); margin: 0 0 16px; }
@@ -238,13 +251,17 @@ main { max-width: var(--measure); margin: 0 auto; padding: 40px 20px 64px; }
   gap: 8px;
   font: inherit; font-weight: 600; cursor: pointer;
   border-radius: 999px; border: 1px solid transparent;
-  height: 48px; padding: 0 24px; font-size: 1rem; line-height: 1;
-  white-space: nowrap;
+  /* CULPRIT FIX: was fixed height + white-space:nowrap — long Bangla/English
+     labels ("Add to Cart — কার্টে যোগ করুন", "Pay ৳250 via bKash (DEMO)")
+     overflowed narrow / zoomed viewports and clipped. Now min-height so the
+     button grows and the label wraps instead of spilling out. */
+  min-height: 48px; height: auto; padding: 12px 24px; font-size: 1rem; line-height: 1.35;
+  white-space: normal; text-align: center; overflow-wrap: anywhere;
   transition: background 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease, border-color 0.15s ease;
 }
-.btn--sm { height: 36px; padding: 0 16px; font-size: 0.875rem; }
-.btn--md { height: 48px; padding: 0 24px; font-size: 1rem; }
-.btn--lg { height: 56px; padding: 0 28px; font-size: 1.05rem; }
+.btn--sm { min-height: 36px; height: auto; padding: 8px 16px; font-size: 0.875rem; }
+.btn--md { min-height: 48px; height: auto; padding: 12px 24px; font-size: 1rem; }
+.btn--lg { min-height: 56px; height: auto; padding: 14px 28px; font-size: 1.05rem; }
 .btn-primary { background: var(--pine); color: #fff; box-shadow: 0 6px 16px rgba(15, 61, 46, 0.22); }
 .btn-primary:hover { background: var(--pine-deep); box-shadow: 0 9px 20px rgba(15, 61, 46, 0.28); transform: translateY(-1px); }
 .btn-secondary { background: transparent; color: var(--pine-soft); border-color: var(--pine); }
@@ -259,7 +276,7 @@ main { max-width: var(--measure); margin: 0 auto; padding: 40px 20px 64px; }
   box-shadow: none; cursor: not-allowed; transform: none;
 }
 .btn:disabled:hover, .btn[aria-disabled="true"]:hover { background: #dfe4e2; transform: none; box-shadow: none; }
-.btn-block { width: 100%; margin-top: 14px; border-radius: 12px; }
+.btn-block { width: 100%; max-width: 100%; margin-top: 14px; border-radius: 12px; }
 /* Button rows: clean grid, equal gaps, shared baseline. */
 .actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
 .btn:focus-visible, .tab:focus-visible, input:focus-visible {
@@ -272,9 +289,11 @@ main { max-width: var(--measure); margin: 0 auto; padding: 40px 20px 64px; }
   background: var(--paper); border: 1px solid var(--border);
   border-radius: var(--radius); padding: 26px; margin-top: 26px;
   box-shadow: var(--shadow-soft);
+  min-width: 0;
 }
 .cart-box h2, .order-box h2 { font-size: 1.12rem; color: var(--pine); margin: 0 0 12px; font-family: Georgia, serif; }
-.cart-row { display: flex; justify-content: space-between; gap: 14px; padding: 9px 0; border-bottom: 1px dashed var(--border-soft); }
+.cart-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 14px; padding: 9px 0; border-bottom: 1px dashed var(--border-soft); }
+.cart-row > span { min-width: 0; overflow-wrap: anywhere; }
 .cart-row:last-child { border-bottom: none; }
 .cart-total { font-weight: 700; color: var(--pine); }
 .note { color: var(--muted); font-size: 0.9rem; margin-top: 20px; }
@@ -283,7 +302,7 @@ h1 { font-family: Georgia, serif; color: var(--pine); line-height: 1.3; }
 /* ---------- Forms ---------- */
 .field-label { display: block; font-weight: 600; margin: 18px 0 6px; color: var(--ink); }
 input[type="text"], input[type="email"] {
-  width: 100%; padding: 13px 14px; font: inherit;
+  width: 100%; max-width: 100%; min-width: 0; padding: 13px 14px; font: inherit;
   border: 1px solid var(--border); border-radius: 12px; background: #fff; color: var(--ink);
 }
 input[type="text"]:focus, input[type="email"]:focus {
@@ -292,30 +311,35 @@ input[type="text"]:focus, input[type="email"]:focus {
   outline: none;
 }
 input[readonly] { background: var(--ice-soft); color: var(--ink); }
-.field-row { display: flex; gap: 12px; }
-.field-row > div { flex: 1; }
+/* CULPRIT FIX: was a no-wrap flex row — each input's intrinsic ~170px
+   minimum meant the two columns needed ~350px+, overflowing the gateway
+   card (~280px inner) on mobile. Now wraps, shrinks, and stacks ≤520px. */
+.field-row { display: flex; flex-wrap: wrap; gap: 12px; }
+.field-row > div { flex: 1 1 140px; min-width: 0; }
 
 /* ---------- Gateway ---------- */
 .gateway-card {
   background: #fff; border: 1px solid var(--border);
   border-radius: var(--radius); padding: 30px 26px; margin-top: 8px;
   box-shadow: var(--shadow-soft);
+  min-width: 0; overflow-wrap: anywhere;
 }
 .gateway-head { text-align: center; margin-bottom: 14px; }
 .gateway-logo { font-size: 1.65rem; font-weight: 800; color: var(--pine-soft); letter-spacing: 0.01em; }
 .gateway-sub { color: var(--muted); font-size: 0.9rem; }
-.gateway-merchant, .gateway-amount { text-align: center; margin: 6px 0; }
-.tabs { display: flex; gap: 6px; margin: 20px 0; background: var(--ice); padding: 6px; border-radius: 999px; }
+.gateway-merchant, .gateway-amount { text-align: center; margin: 6px 0; overflow-wrap: anywhere; }
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 20px 0; background: var(--ice); padding: 6px; border-radius: 999px; }
 .tab {
-  flex: 1; height: 44px; display: inline-flex; align-items: center; justify-content: center;
-  padding: 0 12px; font: inherit; font-weight: 600;
+  flex: 1 1 0; min-width: 0; height: auto; min-height: 44px; display: inline-flex; align-items: center; justify-content: center;
+  padding: 8px 12px; font: inherit; font-weight: 600; text-align: center;
   background: transparent; border: 1px solid transparent;
   border-radius: 999px; cursor: pointer; color: var(--ink);
+  overflow-wrap: anywhere; white-space: normal; line-height: 1.3;
 }
 .tab.active { background: var(--pine); color: #fff; box-shadow: 0 4px 10px rgba(15, 61, 46, 0.22); }
 .test-label {
   background: var(--amber-bg); color: var(--amber-text); font-weight: 700;
-  padding: 9px 13px; border-radius: 10px; font-size: 0.9rem;
+  padding: 9px 13px; border-radius: 10px; font-size: 0.9rem; overflow-wrap: anywhere;
 }
 
 /* ---------- Success ---------- */
@@ -328,8 +352,8 @@ input[readonly] { background: var(--ice-soft); color: var(--ink); }
   box-shadow: var(--shadow-soft);
   position: relative; overflow: hidden;
 }
-.success-big { font-size: 1.8rem; font-weight: 800; letter-spacing: 0.03em; margin-bottom: 12px; position: relative; z-index: 1; }
-.success-line { font-size: 1.05rem; margin: 6px 0; position: relative; z-index: 1; }
+.success-big { font-size: 1.8rem; font-weight: 800; letter-spacing: 0.03em; margin-bottom: 12px; position: relative; z-index: 1; overflow-wrap: anywhere; }
+.success-line { font-size: 1.05rem; margin: 6px 0; position: relative; z-index: 1; overflow-wrap: anywhere; }
 .success-line-en { color: #c3d6c8; font-size: 0.95rem; margin: 6px 0; position: relative; z-index: 1; }
 
 footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 24px 16px 40px; }
@@ -345,6 +369,28 @@ footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 2
   .hero-title { font-size: 1.35rem; }
   .success-big { font-size: 1.45rem; }
   .logo { font-size: 2rem; }
+  /* Gateway expiry/CVV stack instead of squeezing side by side. */
+  .field-row { flex-direction: column; }
+  .field-row > div { flex: 1 1 auto; }
+  .gateway-card, .cart-box, .order-box { padding: 22px 18px; }
+  .tabs { border-radius: 16px; }
+  .tab { flex: 1 1 100px; }
+}
+/* Ultra-narrow / high-zoom (effective ~180-320px CSS width: 360px phone at
+   150-200% zoom, small desktop window zoomed). Everything must still fit. */
+@media (max-width: 360px) {
+  main { padding: 20px 10px 40px; }
+  .demo-banner { font-size: 0.85rem; padding: 10px 10px; }
+  .book-card, .cart-box, .order-box { padding: 20px 14px; }
+  .gateway-card { padding: 20px 14px; }
+  .hero-card { margin: -24px 8px 0; padding: 16px 12px; }
+  .hero-title { font-size: 1.2rem; }
+  .book-info h1 { font-size: 1.25rem; }
+  .price { font-size: 1.6rem; }
+  .btn--lg { padding: 12px 16px; font-size: 0.98rem; }
+  .success-banner { padding: 28px 14px; }
+  .success-big { font-size: 1.25rem; }
+  footer { padding: 20px 10px 32px; }
 }
 /* ALL motion off under prefers-reduced-motion. */
 @media (prefers-reduced-motion: reduce) {
