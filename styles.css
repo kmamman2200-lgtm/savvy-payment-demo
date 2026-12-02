@@ -128,6 +128,7 @@ main { width: 100%; max-width: var(--measure); margin: 0 auto; padding: 40px 20p
 /* ---------- Hero — the one focal point of the book screen ---------- */
 .hero { margin: 0 0 36px; }
 .hero-frame {
+  position: relative;
   border-radius: var(--radius);
   overflow: hidden;
   box-shadow: var(--shadow-soft);
@@ -148,6 +149,24 @@ main { width: 100%; max-width: var(--measure); margin: 0 auto; padding: 40px 20p
 @keyframes hero-drift {
   from { transform: scale(1) translateY(0); }
   to { transform: scale(1.06) translateY(-6px); }
+}
+/* HERO EXPERIENCE (2026-12-02): floating mist layer drifting across the
+   bottom of the hero photo (18s, transform/opacity only) — the "live"
+   feel on top of the slow drift. Pure decoration, never under text. */
+.hero-mist {
+  position: absolute;
+  left: -10%; right: -10%; bottom: -8%;
+  height: 45%;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 60% 100% at 30% 100%, rgba(233, 241, 244, 0.55), rgba(233, 241, 244, 0) 70%),
+    radial-gradient(ellipse 55% 100% at 75% 100%, rgba(233, 241, 244, 0.4), rgba(233, 241, 244, 0) 70%);
+  animation: hero-mist-drift 18s ease-in-out infinite alternate;
+  will-change: transform, opacity;
+}
+@keyframes hero-mist-drift {
+  from { transform: translateX(-3%); opacity: 0.75; }
+  to { transform: translateX(3%); opacity: 1; }
 }
 /* Caption card: solid ivory, text never sits on the photo itself. */
 .hero-card {
@@ -189,6 +208,34 @@ main { width: 100%; max-width: var(--measure); margin: 0 auto; padding: 40px 20p
   margin: 12px auto 0;
 }
 .hero-line { color: var(--muted); margin: 12px 0 0; font-size: 0.96rem; }
+/* HERO EXPERIENCE (2026-12-02): staggered entrance for the hero card
+   (eyebrow → title → line → steps, 80ms steps, 500ms ease-out,
+   transform/opacity only) + the 3-step preview — the reason to stay in
+   the first 5 seconds: the visitor sees exactly what the demo will do
+   (Book → Checkout → Gateway), all demo-only, no real money. */
+.hero-card>* { animation: fade-up 500ms ease both; }
+.hero-card>*:nth-child(1) { animation-delay: 0ms; }
+.hero-card>*:nth-child(2) { animation-delay: 80ms; }
+.hero-card>*:nth-child(3) { animation-delay: 160ms; }
+.hero-card>*:nth-child(4) { animation-delay: 240ms; }
+.hero-steps {
+  display: flex; flex-wrap: wrap; gap: 8px;
+  justify-content: center;
+  margin: 16px 0 0; padding: 0;
+}
+.hero-steps span {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--ice); color: var(--pine);
+  border: 1px solid var(--border);
+  border-radius: 999px; padding: 6px 12px;
+  font-size: 0.82rem; font-weight: 600; line-height: 1.35;
+}
+.hero-steps b {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 18px; height: 18px; border-radius: 50%;
+  background: var(--pine); color: #fff;
+  font-size: 0.72rem; font-weight: 700; flex: none;
+}
 
 /* ---------- Cards ---------- */
 .book-card {
@@ -217,14 +264,38 @@ main { width: 100%; max-width: var(--measure); margin: 0 auto; padding: 40px 20p
   position: relative;
   overflow: hidden;
 }
-/* faint ice-blue horizon line on the cover only — never behind body text */
+/* faint ice-blue horizon line on the cover only — never behind body text.
+   It sits exactly on the seam between the cover photo (top 84px) and the
+   solid pine title panel below it (cover height 208px, so 208 − 84 = 124). */
 .book-cover::after {
   content: "";
-  position: absolute; left: 0; right: 0; bottom: 34px; height: 1px;
+  position: absolute; left: 0; right: 0; bottom: 124px; height: 1px;
   background: rgba(227, 238, 245, 0.45);
 }
 .cover-title { font-family: Georgia, serif; font-size: 1.45rem; font-weight: 700; line-height: 1.2; position: relative; z-index: 1; }
 .cover-sub { font-size: 0.78rem; color: #c3d6c8; letter-spacing: 0.14em; text-transform: uppercase; position: relative; z-index: 1; }
+/* VISUAL STORYTELLING 2026-12-02 — cover photo: the green-hillside
+   reader photograph fills the top of the cover; the title and imprint
+   sit on the solid pine panel below it, never on the photo. The photo
+   is decorative (alt="") — the cover's aria-label names it. */
+.book-cover { justify-content: flex-end; padding-bottom: 20px; }
+.cover-photo { position: absolute; left: 0; right: 0; top: 0; width: 100%; height: 84px; object-fit: cover; object-position: center 30%; display: block; border-bottom: 2px solid var(--amber-line); }
+/* ---------- Nature bands + mini strip (visual storytelling) ----------
+   .view-band: one slim photo band per demo view (checkout = glacier,
+   gateway = lake, success = warm reading). The caption is a solid
+   pine chip — no text ever sits on the photo itself.
+   .nature-strip-mini: three small reading-place photos on the book
+   view, so the full five-image set appears on one screen. */
+.view-band { margin: 0 0 24px; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); position: relative; box-shadow: var(--shadow-soft); }
+.view-band img { display: block; width: 100%; height: 150px; object-fit: cover; object-position: center 35%; }
+.view-band figcaption { position: absolute; left: 12px; bottom: 12px; background: rgba(10, 42, 32, 0.88); color: #f4f7f3; font-size: 0.82rem; padding: 6px 12px; border-radius: 999px; }
+.nature-strip-mini { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 28px 0 0; }
+.nature-strip-mini figure { margin: 0; }
+.nature-strip-mini img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; border: 1px solid var(--border); }
+.nature-strip-mini figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 6px; }
+@media (max-width: 520px) {
+  .nature-strip-mini { grid-template-columns: 1fr; }
+}
 /* CULPRIT FIX: was min-width:230px — wider than the card's inner width at
    360px mobile / 200% zoom, forcing horizontal overflow. Now shrinks. */
 .book-info { flex: 1 1 0; min-width: 0; }
@@ -250,7 +321,7 @@ main { width: 100%; max-width: var(--measure); margin: 0 auto; padding: 40px 20p
   display: inline-flex; align-items: center; justify-content: center;
   gap: 8px;
   font: inherit; font-weight: 600; cursor: pointer;
-  border-radius: 999px; border: 1px solid transparent;
+  border-radius: 8px; border: 1px solid transparent;
   /* CULPRIT FIX: was fixed height + white-space:nowrap — long Bangla/English
      labels ("Add to Cart — কার্টে যোগ করুন", "Pay ৳250 via bKash (DEMO)")
      overflowed narrow / zoomed viewports and clipped. Now min-height so the
@@ -276,13 +347,35 @@ main { width: 100%; max-width: var(--measure); margin: 0 auto; padding: 40px 20p
   box-shadow: none; cursor: not-allowed; transform: none;
 }
 .btn:disabled:hover, .btn[aria-disabled="true"]:hover { background: #dfe4e2; transform: none; box-shadow: none; }
-.btn-block { width: 100%; max-width: 100%; margin-top: 14px; border-radius: 12px; }
+.btn-block { width: 100%; max-width: 100%; margin-top: 14px; border-radius: 8px; }
 /* Button rows: clean grid, equal gaps, shared baseline. */
 .actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
 .btn:focus-visible, .tab:focus-visible, input:focus-visible {
   outline: 3px solid rgba(15, 61, 46, 0.45);
   outline-offset: 2px;
 }
+
+/* ---------- First-visit onboarding (2026-12-02) ----------
+   Dismissible welcome banner + persistent 3-step strip. Ice surface,
+   pine text, muted note text — all AA on paper/ice. In-flow only,
+   never an overlay; no new motion added. One primary per section:
+   the banner's "Try the checkout demo" button; the steps strip uses
+   links + a Ghost button only. */
+.welcome-banner{display:flex;flex-wrap:wrap;align-items:flex-start;gap:16px;background:var(--ice-soft);border:1px solid var(--border);border-left:6px solid var(--pine);border-radius:var(--radius);padding:22px 24px;margin-bottom:26px;box-shadow:var(--shadow-soft)}
+.welcome-banner[hidden]{display:none}
+.welcome-text{flex:1 1 300px;min-width:0}
+.welcome-title{font-family:Georgia,serif;font-size:1.2rem;font-weight:700;line-height:1.35;color:var(--pine);margin:0 0 10px}
+.welcome-steps{margin:0 0 10px;padding-left:1.25rem;color:var(--ink);line-height:1.6}
+.welcome-steps li{margin-bottom:4px}
+.welcome-note{color:var(--muted);font-size:.9rem;margin:0}
+.welcome-note a{color:var(--pine-soft)}
+.welcome-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:0;flex:none}
+.first-steps{background:var(--paper);border:1px solid var(--border);border-radius:var(--radius);padding:22px 24px;margin-top:26px;box-shadow:var(--shadow-soft)}
+.first-steps h2{font-size:1.12rem;color:var(--pine);margin:0 0 10px;font-family:Georgia,serif}
+.first-steps ol{margin:0 0 6px;padding-left:1.25rem;line-height:1.65;color:var(--ink)}
+.first-steps li{margin-bottom:6px}
+.first-steps p{margin:8px 0 0}
+@media (max-width:560px){.welcome-actions .btn{flex:1 1 100%}}
 
 /* ---------- Cart / order boxes ---------- */
 .cart-box, .order-box {
@@ -398,4 +491,23 @@ footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 2
     animation: none !important;
     transition: none !important;
   }
+}
+
+/* ---------- Mobile experience (2026-12-02, creative agent 8) ----------
+   Thumb-friendly checkout. Deliberately NO bottom navigation here:
+   this is a single payment flow, and a nav bar would pull the reader
+   away mid-checkout. The thumb-reachable action is the pay button
+   itself — already a full-width block button — now with a 52px
+   minimum height and safe-area clearance on phones. Builds on the
+   2026-12-02 responsive-fit fix (stacked .actions, stacked
+   .field-row, wrapped buttons, overflow-x:clip) — nothing there
+   is changed. */
+@media (max-width: 520px) {
+  /* The checkout / pay buttons are .btn-block already; make sure the
+     medium one (Proceed to Checkout) is a full 52px thumb target too. */
+  .btn-block { min-height: 52px; }
+  /* Safe-area clearance so the footer and the last button never sit
+     under the phone's home indicator / gesture bar. */
+  footer { padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px)); }
+  main { padding-bottom: calc(48px + env(safe-area-inset-bottom, 0px)); }
 }
