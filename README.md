@@ -1,6 +1,6 @@
 # SAVVY Publications — SSLCommerz Demo Checkout
 
-**DEMO ONLY — আসল পেমেন্ট না। No real payment, no real order, no book unlock.**
+**Demo only — no real payment, no real order, no book unlock.**
 
 A standalone static demo of how the SAVVY Publications checkout will look with
 SSLCommerz. It shows a sample book page, a checkout summary in BDT, and a demo
@@ -13,7 +13,8 @@ followed by a demo success screen.
   no invented author, no testimonials).
 - Test card shown on the gateway: `4111 1111 1111 1111`, expiry `12/30`, CVV `123`
   — labelled **TEST CARD**. Test bKash number: `01XXXXXXXXX`.
-- Every screen carries a visible **DEMO — আসল পেমেন্ট না** banner.
+- One small **"Demo — no real payment."** pill, top-right in the header, in site
+  colours. No full-width demo bar.
 - Client-side only. No backend, no secrets, no real payment, no external payment
   links, no entitlement or book unlocking.
 
@@ -23,41 +24,39 @@ followed by a demo success screen.
 - Real payment will be added later, with real SSLCommerz credentials, on the main
   SAVVY Publications platform.
 
+## Design — PAYMENT DEMO REBUILD 2026-12-02
+
+Rebuilt inside the demo reader's visual system: deep pine sticky header with an
+amber hairline, warm ivory page, gold accents, Noto Serif Bengali display +
+Noto Sans Bengali UI. One page, one column — the cover whole and uncropped on
+the left, price + what you get on the right, name/email, one button.
+
+- The pay moment (Moment 3): Vocab Savvy cover whole, **৳250 BDT** large, three
+  quiet ticks, two generous fields, one button **"Pay ৳250 with SSLCommerz"**,
+  and the reassurance line underneath: "Next you'll see the demo gateway page.
+  No real money will be taken — this is only a practice run."
+- The receipt feels like a gift: cover again, **"Your copy of Vocab Savvy is
+  ready"**, quiet receipt rows, one **"Start reading"** button opening the free
+  SAVVY reader demo in a new tab. The receipt still says DEMO — no real money
+  was taken and the book was not unlocked.
+- Gone: the rust-red full-width DEMO bar and second DEMO banner, the glacier /
+  hero / lake / warm-reading photos, the nature strip, the 3D shelf and the
+  cropped open-book scene.
+- Readability first: measured WCAG AA contrast — pine on ivory 13.92:1, body
+  9.76:1, muted 6.78:1, amber-dark 4.58:1, warning text on amber-soft ~7:1. All
+  text sits on solid surfaces, never on busy photo areas. The cover photo
+  window is 16:9, the same aspect as the source image, so the photo is shown
+  whole with nothing cropped. Motion is transform/opacity only and all off
+  under `prefers-reduced-motion`. Fits 360px and 200% zoom with no horizontal
+  scrollbar.
+
 ## Files
 
 - `index.html` — book page, checkout, demo gateway, and demo success views
-- `styles.css` — DESIGN-V2 (2026-12-02): very professional + clean, human feel.
-  Restrained cool palette — ice blue + deep pine + warm stone/ivory + sparing
-  warm amber accent; generous whitespace, strict grid, one clear focal point
-  per screen (the hero). Human nature imagery: reader on a hillside, hiker on
-  a snowy ridge, person by a mountain lake (silhouettes/back views, no faces).
-  LIVE feel: gentle hero drift + soft fade-in, transform/opacity only, all
-  motion off under `prefers-reduced-motion`. Readability first: measured WCAG
-  AA contrast — ink 14.45:1, muted 7.51:1, pine 11.74:1, white-on-pine 12.16:1,
-  demo banner 9.37:1, amber text 5.71:1 — all pass 4.5:1. All text sits on
-  solid surfaces, never on busy photo areas.
-- `images/nature-v2/` — v2 human-nature images (2026-12-02): `snow-peak-hiker-hero.jpg`
-  (hero — snow-covered mountain peak at dawn, lone hiker silhouette),
-  `green-hill-valley-reader.jpg`, `mountain-lake-dawn.jpg`,
-  `glacier-ice-detail.jpg`, `warm-reading-nature.jpg`. The hero uses
-  `images/nature-v2/snow-peak-hiker-hero.jpg`. The earlier
-  `images/misty-forest-hero.jpg` is kept in the repo but no longer used.
-- `app.js` — view switching and demo cart logic only (unchanged by DESIGN-V2)
-- 3D library touch (2026-12-02): the sample book stands as a real CSS-3D book
-  on a wooden shelf (front cover, spine, page edges, top pages; subtle hover
-  pull-out) and opens its pages when the checkout view appears. CSS 3D only —
-  no WebGL, no JS, transform/opacity only, all motion off under
-  `prefers-reduced-motion`, flat-cover fallback without 3D support.
-  Shelf vignettes use the generated library images in `images/library-3d/`:
-  `book-spines-row.jpg` (backdrop behind the book), `library-room-hero.jpg`
-  (backdrop behind the open book on checkout), `wood-shelf-texture.jpg`
-  (the shelf plank itself).
-- Buttons — one system (BUTTON-SYSTEM 2026-12-02): Primary filled deep pine,
-  Secondary outline, Ghost text, Danger red outline; sizes Small 36px / Medium
-  48px / Large 56px with fixed height, padding, font size and radius; exactly
-  one primary per screen/section; hover lift, focus-visible ring, active press,
-  disabled muted; full-width stacked on mobile. Same action, same label and
-  same style everywhere ("← Back to Book" is Ghost on both screens).
+- `styles.css` — reader DESIGN v2 tokens (deep pine / warm ivory / gold)
+- `app.js` — view switching and demo cart logic only (demo flow unchanged)
+- `images/nature-v2/green-hill-valley-reader.jpg` — the Vocab Savvy cover photo,
+  shown whole inside the flat cover mock
 
 ## Live demo
 
