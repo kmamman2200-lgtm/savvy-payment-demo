@@ -26,8 +26,8 @@
    All text sits on solid surfaces, never on a busy photo area. The
    cover photo carries no text on it — the title sits on the solid
    pine panel below the photo.
-   The cover photo window is 16:9, the same aspect as the source image
-   (2048x1152), so the cover photo is shown whole — nothing cropped.
+   The cover photo window is 2:1, the same aspect as the source image
+   (2240x1120), so the cover photo is shown whole — nothing cropped.
    Motion: transform/opacity only, ALL off under prefers-reduced-motion.
    ========================================================================== */
 :root {
@@ -159,7 +159,7 @@ main { width: 100%; max-width: var(--measure); margin: 0 auto; padding: 40px 20p
 
 /* ---------- The cover — whole and uncropped ----------
    The flat cover mock from the old demo, straightened: no 3D rotation,
-   no shelf, the whole front face visible. The photo window is 16:9 —
+   no shelf, the whole front face visible. The photo window is 2:1 —
    the same aspect as the source image — so the photo is shown whole,
    nothing cropped. The title sits on the solid pine panel below the
    photo, never on the photo itself. */
@@ -176,7 +176,7 @@ main { width: 100%; max-width: var(--measure); margin: 0 auto; padding: 40px 20p
 .cover--small { width: 176px; margin: 0 auto 24px; }
 .cover-photo {
   display: block; width: 100%;
-  aspect-ratio: 16 / 9; object-fit: cover;
+  aspect-ratio: 2 / 1; object-fit: cover;
   border-bottom: 2px solid var(--amber);
 }
 .cover-title {
