@@ -36,10 +36,12 @@ followed by a demo success screen.
   AA contrast — ink 14.45:1, muted 7.51:1, pine 11.74:1, white-on-pine 12.16:1,
   demo banner 9.37:1, amber text 5.71:1 — all pass 4.5:1. All text sits on
   solid surfaces, never on busy photo areas.
-- `images/misty-forest-hero.jpg` — hero photo (placeholder). **Gap:** the v2
-  nature images (`images/nature-v2/` — hills, ice/snow mountains, lakes, human
-  silhouettes) were not delivered yet, so the hero still uses the earlier misty
-  forest photo. Swap the hero `<img>` src when they land; no other change needed.
+- `images/nature-v2/` — v2 human-nature images (2026-12-02): `snow-peak-hiker-hero.jpg`
+  (hero — snow-covered mountain peak at dawn, lone hiker silhouette),
+  `green-hill-valley-reader.jpg`, `mountain-lake-dawn.jpg`,
+  `glacier-ice-detail.jpg`, `warm-reading-nature.jpg`. The hero uses
+  `images/nature-v2/snow-peak-hiker-hero.jpg`. The earlier
+  `images/misty-forest-hero.jpg` is kept in the repo but no longer used.
 - `app.js` — view switching and demo cart logic only (unchanged by DESIGN-V2)
 - Buttons — one system (BUTTON-SYSTEM 2026-12-02): Primary filled deep pine,
   Secondary outline, Ghost text, Danger red outline; sizes Small 36px / Medium
