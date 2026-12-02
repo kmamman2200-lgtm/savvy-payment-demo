@@ -1,31 +1,11 @@
 // SAVVY Publications — SSLCommerz DEMO checkout (client-side only, no real payment)
-// NATURE-WALLPAPER-REDESIGN 2026-12-02 — visuals only, demo flow unchanged.
+// PAYMENT DEMO REBUILD 2026-12-02 — visuals only, demo flow unchanged,
+// except the receipt: it now has ONE "Start reading" link to the free
+// reader demo instead of the old "Pay Again" / "Back to Book" buttons,
+// so those two listeners are removed with the buttons.
 (function () {
   var cartAdded = false;
   var method = "card";
-
-  // ---- First-visit onboarding (2026-12-02): dismissible welcome ----
-  // In-flow banner only — never a modal/overlay, never blocks the page.
-  // Dismissal is remembered in localStorage; "Show the welcome message
-  // again" (in the first-steps strip) clears it.
-  var welcome = document.getElementById("welcomeBanner");
-  try { if (welcome && localStorage.getItem("savvyPaymentWelcomeDismissed")) welcome.hidden = true; } catch (e) {}
-  var welcomeDismiss = document.getElementById("welcomeDismissBtn");
-  if (welcomeDismiss) welcomeDismiss.addEventListener("click", function () {
-    try { localStorage.setItem("savvyPaymentWelcomeDismissed", "1"); } catch (e) {}
-    if (welcome) welcome.hidden = true;
-  });
-  var welcomeAgain = document.getElementById("welcomeAgainBtn");
-  if (welcomeAgain) welcomeAgain.addEventListener("click", function () {
-    try { localStorage.removeItem("savvyPaymentWelcomeDismissed"); } catch (e) {}
-    if (welcome) { welcome.hidden = false; welcome.scrollIntoView({ behavior: "smooth", block: "start" }); }
-  });
-  var welcomeTry = document.getElementById("welcomeTryBtn");
-  if (welcomeTry) welcomeTry.addEventListener("click", function () {
-    // Same real action as "Boi Kinun": add the sample book to the cart
-    // and open the demo checkout. No real money at any point.
-    document.getElementById("btn-buy-now").click();
-  });
 
   function show(viewId) {
     document.querySelectorAll(".view").forEach(function (v) { v.hidden = true; });
@@ -131,11 +111,6 @@
     }, 900);
   });
 
-  document.getElementById("btn-pay-again").addEventListener("click", function () {
-    show("view-gateway");
-  });
-
-  document.getElementById("btn-back-book-2").addEventListener("click", function () {
-    show("view-book");
-  });
+  // Receipt (2026-12-02 rebuild): one "Start reading" link to the free
+  // reader demo — no button listeners here anymore.
 })();
