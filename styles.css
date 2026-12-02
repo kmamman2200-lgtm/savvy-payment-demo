@@ -442,6 +442,18 @@ main { width: 100%; max-width: var(--measure); margin: 0 auto; padding: 40px 20p
   .open-book__cover { display: none; }
   .open-book__page--left, .open-book__page--right { transform: none; animation: none; }
 }
+/* Ultra-narrow / high-zoom (effective ~180px CSS width: a 360px phone at
+   200% zoom): shrink the 3D books so they stay inside their shelf
+   vignette instead of poking past its edges. The standing book scales
+   from its base (transform-origin bottom), the open book narrows. */
+@media (max-width: 360px) {
+  .book3d { transform-origin: 50% 100%; transform: rotateY(-18deg) scale(0.85); }
+  .open-book { width: 160px; height: 110px; }
+  .open-book__title { font-size: 0.85rem; padding-top: 12px; }
+}
+@media (max-width: 360px) and (hover: hover) {
+  .shelf-scene:hover .book3d { transform: rotateY(-10deg) translateZ(16px) translateY(-4px) scale(0.85); }
+}
 .cover-title { font-family: Georgia, serif; font-size: 1.45rem; font-weight: 700; line-height: 1.2; position: relative; z-index: 1; }
 .cover-sub { font-size: 0.78rem; color: #c3d6c8; letter-spacing: 0.14em; text-transform: uppercase; position: relative; z-index: 1; }
 /* VISUAL STORYTELLING 2026-12-02 — cover photo: the green-hillside
