@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="bn" data-design="nature-wallpaper-2026-12-02">
+<html lang="bn" data-design="design-v2-2026-12-02">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="SAVVY Publications — SSLCommerz demo checkout. DEMO only, no real payment.">
-<!-- NATURE-WALLPAPER-REDESIGN 2026-12-02: misty forest / soft botanical look, demo flow unchanged. -->
+<!-- DESIGN-V2 2026-12-02: ice blue + deep pine + warm stone/ivory, sparing warm amber; generous whitespace, strict grid, one focal point per screen; gentle hero drift + soft fade-in (all motion off under prefers-reduced-motion); demo flow unchanged. -->
 <title>SAVVY Publications — SSLCommerz Demo Checkout</title>
 <link rel="stylesheet" href="styles.css">
 </head>
@@ -20,8 +20,25 @@
       <svg class="brand-leaf" width="44" height="24" viewBox="0 0 44 24" fill="none" aria-hidden="true"><path d="M22 22 C 22 14, 22 8, 22 2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><path d="M22 12 C 16 10, 12 5, 13 1 C 18 2, 22 6, 22 12 Z" fill="currentColor"/><path d="M22 12 C 28 10, 32 5, 31 1 C 26 2, 22 6, 22 12 Z" fill="currentColor"/><path d="M22 20 C 18 19, 15 15, 16 12 C 19 13, 22 16, 22 20 Z" fill="currentColor"/><path d="M22 20 C 26 19, 29 15, 28 12 C 25 13, 22 16, 22 20 Z" fill="currentColor"/></svg>
       <div class="logo">SAVVY</div>
       <div class="brand-sub">Publications <span class="demo-tag">DEMO</span></div>
-      <p class="brand-eyebrow">Misty forest &middot; Soft botanical</p>
+      <p class="brand-eyebrow">Nature &middot; Human &middot; Calm</p>
     </div>
+
+    <!-- DESIGN-V2 hero: the one focal point of this screen.
+         IMAGE GAP 2026-12-02: images/nature-v2/ (hills, snowy ridge, mountain
+         lake, human silhouettes) not delivered yet — hero uses the existing
+         images/misty-forest-hero.jpg as a placeholder. Swap the src when the
+         v2 images land. Text sits on a solid ivory card, never on the photo. -->
+    <figure class="hero">
+      <div class="hero-frame">
+        <img class="hero-img" src="images/misty-forest-hero.jpg" alt="Misty green forest in soft morning light — a quiet place to read" width="2736" height="912">
+      </div>
+      <figcaption class="hero-card">
+        <p class="hero-eyebrow">Ice blue &middot; Deep pine &middot; Warm stone</p>
+        <p class="hero-title">A quiet place to read.</p>
+        <p class="hero-line">A calm, honest checkout — in Bangla and English.
+          Demo only: no real payment, no real order, no book unlock.</p>
+      </figcaption>
+    </figure>
 
     <article class="book-card">
       <div class="book-cover" aria-label="Sample book cover">
@@ -35,8 +52,8 @@
         <p class="book-meta">Format: eBook (PDF) &nbsp;•&nbsp; Language: Bangla + English</p>
         <p class="price">৳250 <span class="price-note">BDT</span></p>
         <div class="actions">
-          <button class="btn btn-primary" id="btn-buy-now">Buy now — কিনুন</button>
-          <button class="btn btn-secondary" id="btn-add-cart">Add to cart</button>
+          <button class="btn btn-primary btn--lg" id="btn-buy-now">Boi Kinun — বই কিনুন</button>
+          <button class="btn btn-secondary btn--lg" id="btn-add-cart">Add to Cart — কার্টে যোগ করুন</button>
         </div>
       </div>
     </article>
@@ -47,7 +64,7 @@
       <div id="cart-items" hidden>
         <div class="cart-row"><span>Vocab Savvy — Sample Book</span><span>৳250</span></div>
         <div class="cart-row cart-total"><span>Total / মোট</span><span>৳250 BDT</span></div>
-        <button class="btn btn-primary btn-block" id="btn-checkout">Proceed to checkout</button>
+        <button class="btn btn-primary btn--md btn-block" id="btn-checkout">Proceed to Checkout — চেকআউট করুন</button>
       </div>
     </aside>
 
@@ -70,8 +87,8 @@
     <label class="field-label" for="buyer-email">Email / ইমেইল</label>
     <input id="buyer-email" type="email" placeholder="you@example.com" autocomplete="email">
     <div class="actions">
-      <button class="btn btn-primary btn-block" id="btn-pay-gateway">Pay with SSLCommerz (DEMO)</button>
-      <button class="btn btn-link" id="btn-back-book">← Back to book</button>
+      <button class="btn btn-primary btn--lg btn-block" id="btn-pay-gateway">Pay with SSLCommerz (DEMO)</button>
+      <button class="btn btn-ghost btn--md" id="btn-back-book">← Back to Book</button>
     </div>
     <p class="note">You will see a demo gateway page next. No real money will be taken.</p>
   </section>
@@ -117,8 +134,8 @@
         <p class="note">Demo only — do not enter your real bKash number or PIN.</p>
       </div>
 
-      <button class="btn btn-primary btn-block" id="btn-pay-demo">Pay ৳250 (DEMO)</button>
-      <button class="btn btn-link" id="btn-cancel-pay">Cancel / বাতিল</button>
+      <button class="btn btn-primary btn--lg btn-block" id="btn-pay-demo">Pay ৳250 (DEMO)</button>
+      <button class="btn btn-danger btn--md" id="btn-cancel-pay">Cancel — বাতিল</button>
       <p class="note">This is a demo gateway. No real payment is processed.</p>
     </div>
   </section>
@@ -141,8 +158,8 @@
       Real payment will come later. / এটা শুধু চেকআউট কেমন দেখাবে তার ডেমো।
       আসল পেমেন্ট পরে আসবে।</p>
     <div class="actions">
-      <button class="btn btn-primary" id="btn-pay-again">Pay again / আবার পে করুন</button>
-      <button class="btn btn-secondary" id="btn-back-book-2">Back to book / বইয়ে ফিরুন</button>
+      <button class="btn btn-primary btn--md" id="btn-pay-again">Pay Again — আবার পে করুন</button>
+      <button class="btn btn-ghost btn--md" id="btn-back-book-2">← Back to Book</button>
     </div>
   </section>
 </main>
