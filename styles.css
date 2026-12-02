@@ -1,98 +1,127 @@
 /* ==========================================================================
    SAVVY Publications — SSLCommerz Demo Checkout
-   DESIGN-V2 2026-12-02 — "Very professional + clean, human, live"
-   Cool professional palette: ice blue + deep pine + warm stone/ivory,
-   sparing warm amber accent. Generous whitespace, strict grid, one clear
-   focal point per screen. Human nature imagery (reader on a hillside,
-   hiker on a snowy ridge, person by a mountain lake — silhouettes/back
-   views, no identifiable faces).
-   LIVE feel: gentle hero drift + soft fade-in, transform/opacity only,
-   ALL motion off under prefers-reduced-motion.
-   3D LIBRARY 2026-12-02: the sample book stands as a real CSS-3D book
-   on a wooden shelf (front cover, spine, page edges, top pages; subtle
-   hover pull-out) and opens its pages on the checkout view. No WebGL,
-   no JS, transform/opacity only, flat-cover fallback without 3D.
-   BUTTON-SYSTEM 2026-12-02: one button system — primary (filled pine),
-   secondary (outline), ghost (text), danger (red outline); sizes sm/md/lg
-   with fixed heights; exactly one primary per screen/section; hover lift,
-   focus-visible ring, active press, disabled muted; full-width on mobile.
-   Visual redesign only — demo flow and behaviour unchanged (app.js untouched).
+   PAYMENT DEMO REBUILD 2026-12-02 — "the same bookstore, paying".
+   Rebuilt inside the demo reader's visual system (DESIGN v2):
+   deep pine header with an amber hairline, warm ivory page, gold
+   accents, Noto Serif Bengali display + Noto Sans Bengali UI.
+   One page, one column: cover whole and uncropped on the left, price +
+   what you get on the right, name/email, one button. The DEMO warning
+   is ONE small pill top-right in site colours — the rust-red full-width
+   bar and the second DEMO banner are gone. Glacier photo, hero photo,
+   nature strip, 3D shelf and cropped open-book scene are gone.
+   Visual rebuild only — demo flow and behaviour unchanged (app.js).
    --------------------------------------------------------------------------
-   Contrast (measured, WCAG AA 4.5:1 for normal text):
-     ink #1B2A24 on paper #FCFBF7 ......... 14.45:1
-     muted #46564E on paper #FCFBF7 .......  7.51:1
-     pine #0F3D2E on paper #FCFBF7 ........ 11.74:1
-     white on pine #0F3D2E ................ 12.16:1
-     white on pine-deep #0A2A20 ........... 14.90:1 (approx, darker than pine)
-     white on demo banner #7C2D12 .........  9.37:1
-     amber #8A5A12 on paper #FCFBF7 .......  5.71:1
-     amber #92400E on amber-bg #FEF3C7 ....  6.37:1
-     pine #123B2E on ice #E3EEF5 .......... 10.54:1
-     muted #46564E on ice #E3EEF5 .........  6.59:1
-   All text sits on solid surfaces (paper / ice / pine), never on a busy
-   photo area. The hero photo carries no text on it at all — its caption
-   is a solid ivory card overlapping the frame's lower edge.
-   V2 images live in images/nature-v2/; the hero uses
-   images/nature-v2/snow-peak-hiker-hero.jpg.
+   Contrast (measured, WCAG AA 4.5:1 for normal text — same tokens as
+   the reader, so the same measurements hold):
+     pine #0E2A22 on ivory #F7F4EC ........ 13.92:1
+     ivory #F4F7F3 on pine #0E2A22 ........ 13.92:1
+     text #1B2320 on ivory #F7F4EC ........ ~14.5:1
+     body #33413A on ivory #F7F4EC ........  9.76:1
+     muted #4C5850 on ivory #F7F4EC .......  6.78:1
+     sage-mist #A9C6B2 on pine #0E2A22 ....  8.31:1
+     amber-dark #8A6A24 on ivory #F7F4EC ..  4.58:1
+     warning #7A4E00 on amber-soft #F6EDD8  ~7:1
+     white on pine #0E2A22 ................ 15.30:1
+     white on danger #B42318 ..............  6.57:1
+   All text sits on solid surfaces, never on a busy photo area. The
+   cover photo carries no text on it — the title sits on the solid
+   pine panel below the photo.
+   The cover photo window is 16:9, the same aspect as the source image
+   (2048x1152), so the cover photo is shown whole — nothing cropped.
+   Motion: transform/opacity only, ALL off under prefers-reduced-motion.
    ========================================================================== */
 :root {
-  --pine: #0f3d2e;          /* deep pine */
-  --pine-deep: #0a2a20;     /* deeper pine for gradients */
-  --pine-soft: #123b2e;     /* pine for text on ice */
-  --ice: #e3eef5;           /* ice blue wash */
-  --ice-soft: #eaf2f7;      /* pale ice */
-  --paper: #fcfbf7;         /* warm stone/ivory card paper */
-  --stone: #f1eee6;         /* warm stone page wash */
-  --ink: #1b2a24;           /* near-black pine ink */
-  --muted: #46564e;         /* muted text, AA-safe */
-  --amber: #8a5a12;         /* warm amber, AA-safe on paper — sparing accent */
-  --amber-line: #b07d2b;    /* decorative amber rule only, never text */
-  --border: #d9e2e4;        /* cool stone-blue border */
-  --border-soft: #e8eae4;
-  --banner-bg: #7c2d12;     /* deep amber-brown demo banner */
-  --amber-bg: #fef3c7;
-  --amber-text: #92400e;
-  --shadow-soft: 0 1px 2px rgba(15, 61, 46, 0.05), 0 12px 32px rgba(15, 61, 46, 0.08);
-  --shadow-lift: 0 2px 4px rgba(15, 61, 46, 0.06), 0 20px 44px rgba(15, 61, 46, 0.12);
-  --radius: 20px;
+  /* Reader DESIGN v2 tokens — same bookstore, same colours. */
+  --pine: #0e2a22;          /* deep pine */
+  --pine-deep: #0a1f19;     /* deeper pine */
+  --pine-mid: #16382e;
+  --emerald: #174c3a;
+  --emerald-hover: #123d2f;
+  --sage: #7fa08f;
+  --sage-mist: #a9c6b2;
+  --sage-deep: #5b7a68;
+  --ivory: #f7f4ec;         /* page */
+  --surface: #fcfdfb;       /* card */
+  --amber: #b98a2f;
+  --amber-dark: #8a6a24;
+  --amber-soft: #f6edd8;
+  --warning: #7a4e00;
+  --text: #1b2320;
+  --body: #33413a;
+  --muted: #4c5850;
+  --border: #dfe4dc;
+  --border-strong: #c9cfc6;
+  --danger: #b42318;
+  --ok: #276b3f;
+  --focus-ring: #8a6a24;
+  --focus-ring-dark: #e9c46a;
+  --font-display: "Noto Serif Bengali", Georgia, "Times New Roman", serif;
+  --font-ui: "Noto Sans Bengali", "Hind Siliguri", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --shadow-sm: 0 1px 2px rgba(14, 42, 34, 0.06);
+  --shadow: 0 2px 10px rgba(14, 42, 34, 0.08);
+  --shadow-lg: 0 16px 40px rgba(14, 42, 34, 0.14);
+  --radius: 14px;
   --measure: 720px;
+  --ease: cubic-bezier(0.2, 0.6, 0.2, 1);
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
-/* RESPONSIVE-FIT 2026-12-02: page must fit the screen at 100% zoom and at
-   150-200% browser zoom, on mobile and PC. Real culprits fixed below
-   (nowrap buttons, 230px min-width, unshrinkable field-row, fixed cover);
-   overflow-x:clip on html/body is only a last-resort safety net. */
+/* RESPONSIVE-FIT: page must fit at 100% zoom and at 150-200% browser
+   zoom, on mobile and PC. overflow-x:clip is only a last-resort safety
+   net; the real fit comes from min-width:0, wrapping buttons and
+   stacking grids below. */
 html, body { overflow-x: clip; max-width: 100%; }
 img { max-width: 100%; height: auto; }
-svg { max-width: 100%; }
 body {
   margin: 0;
-  font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
-  color: var(--ink);
-  line-height: 1.65;
-  background:
-    linear-gradient(180deg, var(--ice-soft) 0%, var(--stone) 46%, var(--ice-soft) 100%);
-  background-attachment: fixed;
+  font-family: var(--font-ui);
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: var(--text);
+  background-color: var(--ivory);
+  -webkit-font-smoothing: antialiased;
 }
-header, main, footer { position: relative; z-index: 1; }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.2; color: var(--text); letter-spacing: -0.01em; }
+a { color: var(--emerald); }
+:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; border-radius: 2px; }
 
-/* ---------- DEMO banner — kept obvious on every screen ---------- */
-.demo-banner {
-  background: var(--banner-bg);
-  color: #fff;
-  text-align: center;
-  font-weight: 700;
-  letter-spacing: 0.01em;
-  padding: 12px 14px;
-  font-size: 0.95rem;
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  box-shadow: 0 2px 10px rgba(124, 45, 18, 0.25);
-  overflow-wrap: anywhere;
+/* ---------- Header — same as the demo reader: sticky deep pine,
+   amber hairline, serif logo. The demo warning lives here as ONE
+   small pill top-right, in site colours. ---------- */
+header {
+  position: sticky; top: 0; z-index: 50;
+  background-color: var(--pine); color: #f4f7f3;
+  padding: 14px 20px;
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 10px;
+  border-bottom: 2px solid var(--amber);
 }
-.demo-banner-inline { position: static; border-radius: 12px; margin-bottom: 24px; box-shadow: none; }
+.logo {
+  font-family: var(--font-display);
+  font-size: 24px; font-weight: 800; letter-spacing: -0.01em;
+  color: #f4f7f3; line-height: 1.15;
+}
+.logo span { color: var(--sage-mist); }
+.logo small {
+  display: block; font-family: var(--font-ui);
+  font-size: 13px; font-weight: 600; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--sage-mist);
+}
+.header-right { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+header nav a {
+  color: #f4f7f3; font-weight: 600; font-size: 15px;
+  text-decoration: none; white-space: nowrap;
+}
+header nav a:hover { color: var(--sage-mist); text-decoration: underline; }
+header nav a:focus-visible { outline-color: var(--focus-ring-dark); }
+/* The one DEMO warning on the whole page: a small pill, warm amber-soft
+   on the pine header, dark warning text — site colours, no rust red. */
+.demo-pill {
+  display: inline-block;
+  background: var(--amber-soft); color: var(--warning);
+  font-size: 0.82rem; font-weight: 700; line-height: 1.35;
+  padding: 6px 14px; border-radius: 999px; white-space: nowrap;
+}
 
 main { width: 100%; max-width: var(--measure); margin: 0 auto; padding: 40px 20px 64px; }
 
@@ -103,494 +132,160 @@ main { width: 100%; max-width: var(--measure); margin: 0 auto; padding: 40px 20p
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* ---------- Brand (compact, so the hero is the one focal point) ---------- */
-.brand { text-align: center; margin: 4px 0 32px; }
-.brand-leaf { display: block; margin: 0 auto 10px; color: var(--pine); opacity: 0.85; }
-.logo {
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 2.3rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  color: var(--pine);
-  line-height: 1.1;
-}
-.brand-sub { color: var(--pine-soft); font-weight: 600; letter-spacing: 0.1em; margin-top: 4px; }
-.brand-eyebrow {
-  margin: 10px 0 0;
-  font-size: 0.78rem;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--muted);
-  font-weight: 600;
-}
-.demo-tag {
-  background: var(--banner-bg); color: #fff; font-size: 0.68rem;
-  padding: 3px 9px; border-radius: 999px; vertical-align: middle;
-  letter-spacing: 0.08em;
-}
-
-/* ---------- Hero — the one focal point of the book screen ---------- */
-.hero { margin: 0 0 36px; }
-.hero-frame {
-  position: relative;
-  border-radius: var(--radius);
-  overflow: hidden;
-  box-shadow: var(--shadow-soft);
-  border: 1px solid var(--border);
-  aspect-ratio: 3 / 1;
-  background: var(--ice);
-}
-.hero-img {
-  display: block;
-  width: 100%;
-  max-width: 100%;
-  height: 100%;
-  object-fit: cover;
-  /* Gentle LIVE drift: slow scale, transform only. */
-  animation: hero-drift 36s ease-in-out infinite alternate;
-  will-change: transform;
-}
-@keyframes hero-drift {
-  from { transform: scale(1) translateY(0); }
-  to { transform: scale(1.06) translateY(-6px); }
-}
-/* HERO EXPERIENCE (2026-12-02): floating mist layer drifting across the
-   bottom of the hero photo (18s, transform/opacity only) — the "live"
-   feel on top of the slow drift. Pure decoration, never under text. */
-.hero-mist {
-  position: absolute;
-  left: -10%; right: -10%; bottom: -8%;
-  height: 45%;
-  pointer-events: none;
-  background:
-    radial-gradient(ellipse 60% 100% at 30% 100%, rgba(233, 241, 244, 0.55), rgba(233, 241, 244, 0) 70%),
-    radial-gradient(ellipse 55% 100% at 75% 100%, rgba(233, 241, 244, 0.4), rgba(233, 241, 244, 0) 70%);
-  animation: hero-mist-drift 18s ease-in-out infinite alternate;
-  will-change: transform, opacity;
-}
-@keyframes hero-mist-drift {
-  from { transform: translateX(-3%); opacity: 0.75; }
-  to { transform: translateX(3%); opacity: 1; }
-}
-/* Caption card: solid ivory, text never sits on the photo itself. */
-.hero-card {
-  background: var(--paper);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  box-shadow: var(--shadow-soft);
-  padding: 22px 26px;
-  margin: -34px 24px 0;
-  position: relative;
-  z-index: 1;
-  text-align: center;
-  min-width: 0; overflow-wrap: anywhere;
-}
-.hero-eyebrow {
-  margin: 0 0 8px;
-  font-size: 0.76rem;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  color: var(--amber);
-  font-weight: 700;
-}
-.hero-title {
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 1.55rem;
-  line-height: 1.3;
-  color: var(--pine);
-  margin: 0 0 4px;
-  font-weight: 700;
-}
-/* Sparing warm amber accent: one short rule under the hero title. */
-.hero-title::after {
-  content: "";
-  display: block;
-  width: 44px;
-  height: 3px;
-  background: var(--amber-line);
-  border-radius: 2px;
-  margin: 12px auto 0;
-}
-.hero-line { color: var(--muted); margin: 12px 0 0; font-size: 0.96rem; }
-/* HERO EXPERIENCE (2026-12-02): staggered entrance for the hero card
-   (eyebrow → title → line → steps, 80ms steps, 500ms ease-out,
-   transform/opacity only) + the 3-step preview — the reason to stay in
-   the first 5 seconds: the visitor sees exactly what the demo will do
-   (Book → Checkout → Gateway), all demo-only, no real money. */
-.hero-card>* { animation: fade-up 500ms ease both; }
-.hero-card>*:nth-child(1) { animation-delay: 0ms; }
-.hero-card>*:nth-child(2) { animation-delay: 80ms; }
-.hero-card>*:nth-child(3) { animation-delay: 160ms; }
-.hero-card>*:nth-child(4) { animation-delay: 240ms; }
-.hero-steps {
-  display: flex; flex-wrap: wrap; gap: 8px;
-  justify-content: center;
-  margin: 16px 0 0; padding: 0;
-}
-.hero-steps span {
-  display: inline-flex; align-items: center; gap: 6px;
-  background: var(--ice); color: var(--pine);
-  border: 1px solid var(--border);
-  border-radius: 999px; padding: 6px 12px;
-  font-size: 0.82rem; font-weight: 600; line-height: 1.35;
-}
-.hero-steps b {
-  display: inline-flex; align-items: center; justify-content: center;
-  width: 18px; height: 18px; border-radius: 50%;
-  background: var(--pine); color: #fff;
-  font-size: 0.72rem; font-weight: 700; flex: none;
-}
-
-/* ---------- Cards ---------- */
-.book-card {
-  background: var(--paper);
+/* ---------- The pay card — one column, cover left, details right ---------- */
+.pay-card {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 32px;
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 30px;
-  display: flex;
-  gap: 28px;
-  flex-wrap: wrap;
-  box-shadow: var(--shadow-soft);
+  padding: 32px;
+  box-shadow: var(--shadow);
   min-width: 0;
-  /* Quiet hover lift (transform/opacity only, 250ms) — the card rises
-     2px and deepens its shadow, so the focal card feels alive. */
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
-@media (hover: hover) {
-  .book-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lift); }
+.pay-info { min-width: 0; }
+.pay-info h1 { font-size: 2rem; margin: 0 0 10px; color: var(--pine); }
+.pay-card h2, #view-checkout > h2, #view-gateway > h2 {
+  font-size: 1.625rem; color: var(--pine); margin: 0 0 20px;
 }
-/* ---------- 3D LIBRARY (2026-12-02) — a lighter 3D touch ----------
-   The sample book stands as a real 3D book on a wooden library shelf.
-   CSS 3D transforms / perspective only — no WebGL, no JS. All motion is
-   transform/opacity only (250ms hover pull-out, 500ms page opening);
-   the prefers-reduced-motion kill-switch at the end of this file turns
-   every bit of it off, and the @supports fallback below keeps a clean
-   flat cover where 3D transforms are unsupported. Book geometry:
-   148px wide x 208px tall x 28px deep (half-depth 14px). */
-.shelf-scene {
-  position: relative;
-  width: 264px; max-width: 100%; flex: none;
-  padding: 18px 12px 0;
-  perspective: 900px;
-  background: linear-gradient(180deg, #eef3f5 0%, #f7f5ef 100%);
-  border: 1px solid var(--border);
-  border-radius: 16px;
+#view-checkout > h2, #view-gateway > h2 { text-align: left; }
+.eyebrow {
+  margin: 0 0 8px;
+  font-size: 0.78rem; letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--amber-dark); font-weight: 700;
 }
-.shelf-scene--checkout { margin: 0 auto 4px; }
-/* Photo backdrops inside the shelf vignettes (generated library images,
-   2026-12-02): the book stands among other book spines on the book
-   view, and opens in the library room on checkout. A pale ivory veil
-   keeps each photo calm and the book the focal point; no text ever sits
-   on the photo — the book faces are opaque. */
-.shelf-backdrop {
-  position: absolute; inset: 0;
-  border-radius: 15px 15px 0 0;
-  background:
-    linear-gradient(180deg, rgba(247, 245, 239, 0.45), rgba(247, 245, 239, 0.15)),
-    url("images/library-3d/book-spines-row.jpg") center 30% / cover;
-}
-.shelf-backdrop--room {
-  background:
-    linear-gradient(180deg, rgba(247, 245, 239, 0.55), rgba(247, 245, 239, 0.30)),
-    url("images/library-3d/library-room-hero.jpg") center 30% / cover;
-}
-.book3d {
-  position: relative;
-  width: 148px; height: 208px;
-  margin: 0 auto;
-  transform-style: preserve-3d;
-  transform: rotateY(-18deg);
-  transition: transform 250ms ease;
-}
-@media (hover: hover) {
-  /* Subtle pull-out: the book slides a little toward the reader. */
-  .shelf-scene:hover .book3d { transform: rotateY(-10deg) translateZ(16px) translateY(-4px); }
-}
-.book3d__face { position: absolute; }
-.book3d__face--front {
-  left: 0; top: 0; width: 148px; height: 208px;
-  transform: translateZ(14px);
-  background:
-    linear-gradient(160deg, rgba(10, 42, 32, 0.96), rgba(15, 61, 46, 0.95)),
-    var(--pine-deep);
+.book-desc { color: var(--body); margin: 0 0 16px; }
+
+/* ---------- The cover — whole and uncropped ----------
+   The flat cover mock from the old demo, straightened: no 3D rotation,
+   no shelf, the whole front face visible. The photo window is 16:9 —
+   the same aspect as the source image — so the photo is shown whole,
+   nothing cropped. The title sits on the solid pine panel below the
+   photo, never on the photo itself. */
+.cover {
+  width: 208px; max-width: 100%; margin: 0; flex: none;
+  background: linear-gradient(160deg, var(--pine-deep), var(--pine) 55%, var(--pine-mid));
   color: #f4f7f3;
   border-radius: 6px 14px 14px 6px;
-  display: flex; flex-direction: column;
-  align-items: center; justify-content: flex-end; gap: 10px;
-  border-left: 6px solid var(--amber-line);
-  text-align: center; padding: 14px; padding-bottom: 20px;
+  border-left: 6px solid var(--amber);
+  box-shadow: var(--shadow-lg);
   overflow: hidden;
+  text-align: center;
 }
-/* faint ice-blue horizon line on the cover only — never behind body text.
-   It sits exactly on the seam between the cover photo (top 84px) and the
-   solid pine title panel below it (cover height 208px, so 208 − 84 = 124). */
-.book3d__face--front::after {
-  content: "";
-  position: absolute; left: 0; right: 0; bottom: 124px; height: 1px;
-  background: rgba(227, 238, 245, 0.45);
+.cover--small { width: 176px; margin: 0 auto 24px; }
+.cover-photo {
+  display: block; width: 100%;
+  aspect-ratio: 16 / 9; object-fit: cover;
+  border-bottom: 2px solid var(--amber);
 }
-.book3d__face--back {
-  left: 0; top: 0; width: 148px; height: 208px;
-  transform: rotateY(180deg) translateZ(14px);
-  background: linear-gradient(160deg, #0a2a20, #0f3d2e);
-  border-radius: 14px 6px 6px 14px;
-}
-.book3d__face--spine {
-  left: 0; top: 0; width: 28px; height: 208px;
-  transform: translateX(-14px) rotateY(-90deg);
-  background: linear-gradient(180deg, #0d2921, #123a2c);
-  border-right: 1px solid rgba(232, 200, 126, 0.5);
-  display: flex; align-items: center; justify-content: center;
-}
-.book3d__face--spine span {
-  writing-mode: vertical-rl;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 0.8rem; letter-spacing: 0.18em; text-transform: uppercase;
-  color: #e8c87e; white-space: nowrap;
-}
-.book3d__face--pages {
-  left: 0; top: 0; width: 28px; height: 208px;
-  transform: translateX(134px) rotateY(90deg);
-  background: repeating-linear-gradient(90deg, #fbfaf5 0 2px, #e3ddd0 2px 3px);
-}
-.book3d__face--top {
-  left: 0; top: 0; width: 148px; height: 28px;
-  transform: translateY(-14px) rotateX(90deg);
-  background: repeating-linear-gradient(90deg, #fbfaf5 0 2px, #e3ddd0 2px 3px);
-}
-/* Soft contact shadow pooling where the book meets the shelf — it
-   overlaps the book/shelf seam (book bottom sits on the shelf top). */
-.shelf-shadow {
-  position: absolute; left: 50%; bottom: 10px;
-  width: 170px; height: 12px;
-  transform: translateX(-50%);
-  background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(13, 41, 33, 0.30), rgba(13, 41, 33, 0) 70%);
-  pointer-events: none;
-}
-.shelf {
-  height: 14px; margin: 0 -12px;
-  /* Real wood grain (generated 2026-12-02); the gradient underneath is
-     the fallback if the photo cannot load. */
-  background:
-    url("images/library-3d/wood-shelf-texture.jpg") center / cover,
-    linear-gradient(180deg, #b98a63 0%, #96704a 45%, #7a5738 100%);
-  border-top: 2px solid #cfa87e;
-  border-radius: 0 0 15px 15px;
-  box-shadow: 0 6px 12px rgba(13, 41, 33, 0.18);
-}
-/* ---------- Open book (checkout view) ----------
-   The book opens as the checkout view appears: the two cream pages
-   swing from flat to open (500ms ease-out, transform only). The
-   animation restarts whenever the hidden view is shown; under
-   prefers-reduced-motion it is off and the pages render open. */
-.open-book {
-  position: relative;
-  width: 200px; height: 138px;
-  margin: 0 auto;
-  transform-style: preserve-3d;
-  transform: rotateX(6deg);
-}
-.open-book__cover {
-  position: absolute; inset: -6px -8px;
-  background: linear-gradient(160deg, #0a2a20, #0f3d2e);
-  border-radius: 4px 10px 10px 4px;
-  border-left: 4px solid var(--amber-line);
-  box-shadow: 0 10px 22px rgba(15, 61, 46, 0.25);
-}
-.open-book__page {
-  position: absolute; top: 0; bottom: 0; width: 50%;
-  background:
-    repeating-linear-gradient(180deg, transparent 0 11px, rgba(27, 42, 36, 0.16) 11px 12px),
-    #fdfcf7;
-  box-shadow: 0 4px 10px rgba(13, 41, 33, 0.12);
-}
-.open-book__page--left {
-  left: 0; transform-origin: 100% 50%;
-  transform: rotateY(24deg);
-  animation: open-book-left 500ms ease-out both;
-}
-.open-book__page--right {
-  right: 0; transform-origin: 0% 50%;
-  transform: rotateY(-24deg);
-  animation: open-book-right 500ms ease-out both;
-}
-@keyframes open-book-left { from { transform: rotateY(0deg); } to { transform: rotateY(24deg); } }
-@keyframes open-book-right { from { transform: rotateY(0deg); } to { transform: rotateY(-24deg); } }
-/* Centre gutter shadow where the two pages meet. */
-.open-book::after {
-  content: "";
-  position: absolute; left: 50%; top: 0; bottom: 0; width: 10px;
-  transform: translateX(-50%);
-  background: linear-gradient(90deg, rgba(13, 41, 33, 0), rgba(13, 41, 33, 0.18), rgba(13, 41, 33, 0));
-  pointer-events: none;
-}
-.open-book__title {
+.cover-title {
   display: block;
-  font-family: Georgia, "Times New Roman", serif;
-  font-weight: 700; color: var(--pine);
-  font-size: 1rem; line-height: 1.25; text-align: center;
-  padding: 18px 8px 0;
+  font-family: var(--font-display);
+  font-size: 1.6rem; font-weight: 800; line-height: 1.2;
+  padding: 18px 14px 0;
 }
-.open-book-caption { text-align: center; color: var(--muted); font-size: 0.9rem; margin: 10px 0 22px; }
-/* No 3D support: the flat front cover (book view) and flat open pages
-   (checkout view) still show cleanly — nothing overlaps, nothing breaks. */
-@supports not (transform-style: preserve-3d) {
-  .book3d { transform: none; }
-  .book3d__face--back, .book3d__face--spine, .book3d__face--pages, .book3d__face--top { display: none; }
-  .book3d__face--front { transform: none; }
-  .open-book { transform: none; }
-  .open-book__cover { display: none; }
-  .open-book__page--left, .open-book__page--right { transform: none; animation: none; }
+.cover-sub {
+  display: block;
+  font-size: 0.78rem; color: #c7d2c9;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  padding: 8px 14px 0;
 }
-/* Ultra-narrow / high-zoom (effective ~180px CSS width: a 360px phone at
-   200% zoom): shrink the 3D books so they stay inside their shelf
-   vignette instead of poking past its edges. The standing book scales
-   from its base (transform-origin bottom), the open book narrows. */
-@media (max-width: 360px) {
-  .book3d { transform-origin: 50% 100%; transform: rotateY(-18deg) scale(0.85); }
-  .open-book { width: 160px; height: 110px; }
-  .open-book__title { font-size: 0.85rem; padding-top: 12px; }
+.cover-imprint {
+  display: block;
+  font-size: 0.72rem; color: var(--sage);
+  letter-spacing: 0.18em; text-transform: uppercase;
+  padding: 18px 14px 20px;
 }
-@media (max-width: 360px) and (hover: hover) {
-  .shelf-scene:hover .book3d { transform: rotateY(-10deg) translateZ(16px) translateY(-4px) scale(0.85); }
-}
-.cover-title { font-family: Georgia, serif; font-size: 1.45rem; font-weight: 700; line-height: 1.2; position: relative; z-index: 1; }
-.cover-sub { font-size: 0.78rem; color: #c3d6c8; letter-spacing: 0.14em; text-transform: uppercase; position: relative; z-index: 1; }
-/* VISUAL STORYTELLING 2026-12-02 — cover photo: the green-hillside
-   reader photograph fills the top of the front face; the title and
-   imprint sit on the solid pine panel below it, never on the photo.
-   The photo is decorative (alt="") — the shelf scene's aria-label
-   names the book. */
-.cover-photo { position: absolute; left: 0; right: 0; top: 0; width: 100%; height: 84px; object-fit: cover; object-position: center 30%; display: block; border-bottom: 2px solid var(--amber-line); }
-/* ---------- Nature bands + mini strip (visual storytelling) ----------
-   .view-band: one slim photo band per demo view (checkout = glacier,
-   gateway = lake, success = warm reading). The caption is a solid
-   pine chip — no text ever sits on the photo itself.
-   .nature-strip-mini: three small reading-place photos on the book
-   view, so the full five-image set appears on one screen. */
-.view-band { margin: 0 0 24px; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); position: relative; box-shadow: var(--shadow-soft); }
-.view-band img { display: block; width: 100%; height: 150px; object-fit: cover; object-position: center 35%; }
-.view-band figcaption { position: absolute; left: 12px; bottom: 12px; background: rgba(10, 42, 32, 0.88); color: #f4f7f3; font-size: 0.82rem; padding: 6px 12px; border-radius: 999px; }
-.nature-strip-mini { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 28px 0 0; }
-.nature-strip-mini figure { margin: 0; }
-.nature-strip-mini img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; border: 1px solid var(--border); }
-.nature-strip-mini figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 6px; }
-@media (max-width: 520px) {
-  .nature-strip-mini { grid-template-columns: 1fr; }
-}
-/* CULPRIT FIX: was min-width:230px — wider than the card's inner width at
-   360px mobile / 200% zoom, forcing horizontal overflow. Now shrinks. */
-.book-info { flex: 1 1 0; min-width: 0; }
-.book-info h1 { font-family: Georgia, serif; color: var(--pine); margin: 0 0 10px; font-size: 1.45rem; line-height: 1.3; }
-.book-desc { color: var(--muted); margin: 0 0 12px; }
-.book-meta { font-size: 0.9rem; color: var(--muted); margin: 0 0 16px; }
-.price { font-size: 1.9rem; font-weight: 700; color: var(--pine); margin: 0 0 20px; letter-spacing: -0.01em; }
-.price-note { font-size: 0.9rem; color: var(--muted); font-weight: 400; }
-.actions { display: flex; gap: 10px; flex-wrap: wrap; }
 
-/* ---------- Button system — BUTTON-SYSTEM 2026-12-02 ----------
-   One system, four variants, three sizes. Exactly one primary per
-   screen/section; everything else secondary, ghost or danger. No one-offs.
-   Sizes (fixed height / padding / font / radius, same everywhere):
-     sm: 36px / 0 16px / 0.875rem — md: 48px / 0 24px / 1rem (default)
-     lg: 56px / 0 28px / 1.05rem
-   Variants: primary = filled deep pine · secondary = pine outline ·
-   ghost = text only · danger = deep-red outline (cancel).
-   States: hover = subtle lift + darken · focus-visible = pine ring ·
-   active = press down · disabled = muted, no hover.
-   Tabs (.tab) are a separate segmented control, not action buttons. */
+/* ---------- Price + what you get ---------- */
+.price {
+  font-family: var(--font-display);
+  font-size: 2rem; font-weight: 800; color: var(--pine);
+  margin: 0 0 18px; letter-spacing: -0.01em; line-height: 1.15;
+}
+.price--lg { font-size: 2.6rem; }
+.price-note { font-family: var(--font-ui); font-size: 0.9rem; color: var(--muted); font-weight: 400; }
+/* Three quiet ticks — small emerald checks, no circles, no noise. */
+.ticks { list-style: none; margin: 0 0 22px; padding: 0; display: grid; gap: 10px; }
+.ticks li {
+  position: relative; padding-left: 28px;
+  color: var(--body); line-height: 1.55; font-size: 0.98rem;
+}
+.ticks li::before {
+  content: ""; position: absolute; left: 3px; top: 5px;
+  width: 7px; height: 12px;
+  border-right: 2.5px solid var(--emerald);
+  border-bottom: 2.5px solid var(--emerald);
+  transform: rotate(45deg);
+}
+
+/* ---------- Button system — reader v2: one system, four variants ----------
+   Primary = filled deep pine · Secondary = pine outline ·
+   Ghost = text only · Danger = deep-red outline (cancel).
+   Exactly one primary per screen/section. Sizes sm 36 / md 48 / lg 56
+   (min-height, so long Bangla/English labels wrap instead of spilling). */
 .btn {
   display: inline-flex; align-items: center; justify-content: center;
   gap: 8px;
   font: inherit; font-weight: 600; cursor: pointer;
   border-radius: 8px; border: 1px solid transparent;
-  /* CULPRIT FIX: was fixed height + white-space:nowrap — long Bangla/English
-     labels ("Add to Cart — কার্টে যোগ করুন", "Pay ৳250 via bKash (DEMO)")
-     overflowed narrow / zoomed viewports and clipped. Now min-height so the
-     button grows and the label wraps instead of spilling out. */
   min-height: 48px; height: auto; padding: 12px 24px; font-size: 1rem; line-height: 1.35;
   white-space: normal; text-align: center; overflow-wrap: anywhere;
   transition: background 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease, border-color 0.15s ease;
 }
-.btn--sm { min-height: 36px; height: auto; padding: 8px 16px; font-size: 0.875rem; }
-.btn--md { min-height: 48px; height: auto; padding: 12px 24px; font-size: 1rem; }
-.btn--lg { min-height: 56px; height: auto; padding: 14px 28px; font-size: 1.05rem; }
-.btn-primary { background: var(--pine); color: #fff; box-shadow: 0 6px 16px rgba(15, 61, 46, 0.22); }
-.btn-primary:hover { background: var(--pine-deep); box-shadow: 0 9px 20px rgba(15, 61, 46, 0.28); transform: translateY(-1px); }
-.btn-secondary { background: transparent; color: var(--pine-soft); border-color: var(--pine); }
-.btn-secondary:hover { background: rgba(15, 61, 46, 0.06); transform: translateY(-1px); }
-.btn-ghost { background: transparent; color: var(--pine-soft); border-color: transparent; text-decoration: underline; text-underline-offset: 3px; }
-.btn-ghost:hover { background: var(--ice); transform: translateY(-1px); }
-.btn-danger { background: transparent; color: #7c2d12; border-color: #7c2d12; }
-.btn-danger:hover { background: rgba(124, 45, 18, 0.06); transform: translateY(-1px); }
-.btn:active { transform: translateY(0); box-shadow: 0 3px 8px rgba(15, 61, 46, 0.18); }
+.btn--sm { min-height: 36px; padding: 8px 16px; font-size: 0.875rem; }
+.btn--md { min-height: 48px; padding: 12px 24px; font-size: 1rem; }
+.btn--lg { min-height: 56px; padding: 14px 28px; font-size: 1.05rem; }
+.btn-primary { background: var(--pine); color: #fff; box-shadow: 0 6px 16px rgba(14, 42, 34, 0.22); text-decoration: none; }
+.btn-primary:hover { background: var(--pine-deep); box-shadow: 0 9px 20px rgba(14, 42, 34, 0.28); transform: translateY(-1px); }
+.btn-secondary { background: transparent; color: var(--pine); border-color: var(--pine); }
+.btn-secondary:hover { background: rgba(14, 42, 34, 0.06); transform: translateY(-1px); }
+.btn-ghost { background: transparent; color: var(--pine); border-color: transparent; text-decoration: underline; text-underline-offset: 3px; }
+.btn-ghost:hover { background: var(--sage-soft, #e7ede7); transform: translateY(-1px); }
+.btn-danger { background: transparent; color: var(--danger); border-color: var(--danger); }
+.btn-danger:hover { background: rgba(180, 35, 24, 0.06); transform: translateY(-1px); }
+.btn:active { transform: translateY(0); box-shadow: 0 3px 8px rgba(14, 42, 34, 0.18); }
 .btn:disabled, .btn[aria-disabled="true"] {
   background: #dfe4e2; color: #6b7a72; border-color: transparent;
   box-shadow: none; cursor: not-allowed; transform: none;
 }
 .btn:disabled:hover, .btn[aria-disabled="true"]:hover { background: #dfe4e2; transform: none; box-shadow: none; }
-.btn-block { width: 100%; max-width: 100%; margin-top: 14px; border-radius: 8px; }
-/* Button rows: clean grid, equal gaps, shared baseline. */
+.btn-block { width: 100%; max-width: 100%; margin-top: 14px; }
 .actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
-.btn:focus-visible, .tab:focus-visible, input:focus-visible {
-  /* Solid pine: the old 45%-opacity outline blended to #91A69D = 2.49:1
-     on paper, below the 3:1 minimum for a focus indicator. Solid pine is 11.74:1. */
-  outline: 3px solid var(--pine);
-  outline-offset: 2px;
-}
+.btn:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
 
-/* ---------- First-visit onboarding (2026-12-02) ----------
-   Dismissible welcome banner + persistent 3-step strip. Ice surface,
-   pine text, muted note text — all AA on paper/ice. In-flow only,
-   never an overlay; no new motion added. One primary per section:
-   the banner's "Try the checkout demo" button; the steps strip uses
-   links + a Ghost button only. */
-.welcome-banner{display:flex;flex-wrap:wrap;align-items:flex-start;gap:16px;background:var(--ice-soft);border:1px solid var(--border);border-left:6px solid var(--pine);border-radius:var(--radius);padding:22px 24px;margin-bottom:26px;box-shadow:var(--shadow-soft)}
-.welcome-banner[hidden]{display:none}
-.welcome-text{flex:1 1 300px;min-width:0}
-.welcome-title{font-family:Georgia,serif;font-size:1.2rem;font-weight:700;line-height:1.35;color:var(--pine);margin:0 0 10px}
-.welcome-steps{margin:0 0 10px;padding-left:1.25rem;color:var(--ink);line-height:1.6}
-.welcome-steps li{margin-bottom:4px}
-.welcome-note{color:var(--muted);font-size:.9rem;margin:0}
-.welcome-note a{color:var(--pine-soft)}
-.welcome-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:0;flex:none}
-.first-steps{background:var(--paper);border:1px solid var(--border);border-radius:var(--radius);padding:22px 24px;margin-top:26px;box-shadow:var(--shadow-soft)}
-.first-steps h2{font-size:1.12rem;color:var(--pine);margin:0 0 10px;font-family:Georgia,serif}
-.first-steps ol{margin:0 0 6px;padding-left:1.25rem;line-height:1.65;color:var(--ink)}
-.first-steps li{margin-bottom:6px}
-.first-steps p{margin:8px 0 0}
-@media (max-width:560px){.welcome-actions .btn{flex:1 1 100%}}
-
-/* ---------- Cart / order boxes ---------- */
-.cart-box, .order-box {
-  background: var(--paper); border: 1px solid var(--border);
+/* ---------- Cart / receipt rows ---------- */
+.cart-box {
+  background: var(--surface); border: 1px solid var(--border);
   border-radius: var(--radius); padding: 26px; margin-top: 26px;
-  box-shadow: var(--shadow-soft);
-  min-width: 0;
+  box-shadow: var(--shadow); min-width: 0;
 }
-.cart-box h2, .order-box h2 { font-size: 1.12rem; color: var(--pine); margin: 0 0 12px; font-family: Georgia, serif; }
-.cart-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 14px; padding: 9px 0; border-bottom: 1px dashed var(--border-soft); }
+.cart-box h2 { font-size: 1.12rem; color: var(--pine); margin: 0 0 12px; }
+.cart-row {
+  display: flex; flex-wrap: wrap; justify-content: space-between;
+  gap: 4px 14px; padding: 9px 0;
+  border-bottom: 1px dashed var(--border);
+}
 .cart-row > span { min-width: 0; overflow-wrap: anywhere; }
 .cart-row:last-child { border-bottom: none; }
 .cart-total { font-weight: 700; color: var(--pine); }
 .note { color: var(--muted); font-size: 0.9rem; margin-top: 20px; }
-h1 { font-family: Georgia, serif; color: var(--pine); line-height: 1.3; }
 
-/* ---------- Forms ---------- */
-.field-label { display: block; font-weight: 600; margin: 18px 0 6px; color: var(--ink); }
+/* ---------- Forms — two generous fields ---------- */
+.field-label { display: block; font-weight: 600; margin: 18px 0 6px; color: var(--text); }
 input[type="text"], input[type="email"] {
-  width: 100%; max-width: 100%; min-width: 0; padding: 13px 14px; font: inherit;
-  border: 1px solid var(--border); border-radius: 12px; background: #fff; color: var(--ink);
+  width: 100%; max-width: 100%; min-width: 0;
+  min-height: 56px; padding: 14px 16px; font: inherit; font-size: 1rem;
+  border: 1px solid var(--border-strong); border-radius: 10px;
+  background: #fff; color: var(--text);
 }
 input[type="text"]:focus, input[type="email"]:focus {
   border-color: var(--pine);
-  box-shadow: 0 0 0 3px rgba(15, 61, 46, 0.14);
+  box-shadow: 0 0 0 3px rgba(23, 76, 58, 0.16);
   outline: none;
 }
-input[readonly] { background: var(--ice-soft); color: var(--ink); }
-/* CULPRIT FIX: was a no-wrap flex row — each input's intrinsic ~170px
-   minimum meant the two columns needed ~350px+, overflowing the gateway
-   card (~280px inner) on mobile. Now wraps, shrinks, and stacks ≤520px. */
+input[readonly] { background: #edf1ea; color: var(--text); }
 .field-row { display: flex; flex-wrap: wrap; gap: 12px; }
 .field-row > div { flex: 1 1 140px; min-width: 0; }
 
@@ -598,97 +293,85 @@ input[readonly] { background: var(--ice-soft); color: var(--ink); }
 .gateway-card {
   background: #fff; border: 1px solid var(--border);
   border-radius: var(--radius); padding: 30px 26px; margin-top: 8px;
-  box-shadow: var(--shadow-soft);
-  min-width: 0; overflow-wrap: anywhere;
+  box-shadow: var(--shadow); min-width: 0; overflow-wrap: anywhere;
 }
 .gateway-head { text-align: center; margin-bottom: 14px; }
-.gateway-logo { font-size: 1.65rem; font-weight: 800; color: var(--pine-soft); letter-spacing: 0.01em; }
+.gateway-logo { font-size: 1.65rem; font-weight: 800; color: var(--pine); letter-spacing: 0.01em; }
 .gateway-sub { color: var(--muted); font-size: 0.9rem; }
 .gateway-merchant, .gateway-amount { text-align: center; margin: 6px 0; overflow-wrap: anywhere; }
-.tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 20px 0; background: var(--ice); padding: 6px; border-radius: 999px; }
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 20px 0; background: #e7ede7; padding: 6px; border-radius: 999px; }
 .tab {
-  flex: 1 1 0; min-width: 0; height: auto; min-height: 44px; display: inline-flex; align-items: center; justify-content: center;
+  flex: 1 1 0; min-width: 0; height: auto; min-height: 44px;
+  display: inline-flex; align-items: center; justify-content: center;
   padding: 8px 12px; font: inherit; font-weight: 600; text-align: center;
   background: transparent; border: 1px solid transparent;
-  border-radius: 999px; cursor: pointer; color: var(--ink);
+  border-radius: 999px; cursor: pointer; color: var(--text);
   overflow-wrap: anywhere; white-space: normal; line-height: 1.3;
-  /* Segmented-tab switch: the active fill eases in over 200ms instead
-     of snapping, so the gateway choice feels answered. */
   transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
 }
 .tab:active { transform: scale(0.98); }
-.tab.active { background: var(--pine); color: #fff; box-shadow: 0 4px 10px rgba(15, 61, 46, 0.22); }
+.tab.active { background: var(--pine); color: #fff; box-shadow: 0 4px 10px rgba(14, 42, 34, 0.22); }
 .test-label {
-  background: var(--amber-bg); color: var(--amber-text); font-weight: 700;
+  background: var(--amber-soft); color: var(--warning); font-weight: 700;
   padding: 9px 13px; border-radius: 10px; font-size: 0.9rem; overflow-wrap: anywhere;
 }
 
-/* ---------- Success ---------- */
-.success-banner {
-  background: linear-gradient(160deg, var(--pine-deep), var(--pine));
-  color: #fff;
-  border-radius: var(--radius); padding: 36px 24px; text-align: center;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-top: 4px solid var(--amber-line);
-  box-shadow: var(--shadow-soft);
-  position: relative; overflow: hidden;
+/* ---------- Success — the receipt, like a gift ----------
+   Cover again, one warm headline, quiet receipt rows, one button. */
+.receipt-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  border-top: 4px solid var(--amber);
+  padding: 36px 28px 30px;
+  box-shadow: var(--shadow);
+  text-align: center;
+  min-width: 0;
 }
-.success-big { font-size: 1.8rem; font-weight: 800; letter-spacing: 0.03em; margin-bottom: 12px; position: relative; z-index: 1; overflow-wrap: anywhere; }
-/* Animated success check — drawn in pure CSS (no emoji, no character):
-   a white-ringed disc on the pine banner with a white check that pops
-   in (transform/opacity only, 250ms) when the success view appears. */
-.success-check {
-  display: inline-flex; align-items: center; justify-content: center;
-  width: 34px; height: 34px; flex: none; vertical-align: -7px;
-  border-radius: 50%; border: 2px solid #fff;
-  background: rgba(255, 255, 255, 0.16); margin-right: 10px;
-  animation: success-pop 250ms ease both;
-}
-.success-check::before {
-  content: ""; width: 8px; height: 15px;
-  border-right: 3px solid #fff; border-bottom: 3px solid #fff;
-  transform: rotate(45deg) translate(-1px, -2px);
-  animation: success-check-draw 250ms ease both;
-}
-@keyframes success-pop { from { opacity: 0; transform: scale(0.6); } to { opacity: 1; transform: scale(1); } }
-@keyframes success-check-draw { from { opacity: 0; transform: rotate(45deg) translate(-1px, -2px) scale(0.4); } to { opacity: 1; transform: rotate(45deg) translate(-1px, -2px) scale(1); } }
-.success-line { font-size: 1.05rem; margin: 6px 0; position: relative; z-index: 1; overflow-wrap: anywhere; }
-.success-line-en { color: #c3d6c8; font-size: 0.95rem; margin: 6px 0; position: relative; z-index: 1; }
+.receipt-card h2 { font-size: 1.7rem; color: var(--pine); margin: 0 0 10px; }
+.receipt-sub { color: var(--body); font-size: 0.98rem; margin: 0 0 8px; }
+.receipt-rows { text-align: left; margin: 22px 0 8px; }
+.receipt-card .note { text-align: center; }
 
 footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 24px 16px 40px; }
 .view[hidden] { display: none; }
+
+@media (max-width: 600px) {
+  .pay-card { grid-template-columns: 1fr; padding: 24px 20px; gap: 24px; }
+  .cover { margin: 0 auto; }
+  .pay-info h1 { font-size: 1.7rem; }
+  .price--lg { font-size: 2.2rem; }
+}
 @media (max-width: 520px) {
   main { padding: 28px 14px 48px; }
-  .book-card { flex-direction: column; align-items: center; text-align: center; padding: 24px 20px; }
-  .book-info { text-align: left; width: 100%; }
-  /* Button rows stack full-width on mobile, same order, same gaps. */
   .actions { flex-direction: column; align-items: stretch; }
   .actions .btn { width: 100%; }
-  .hero-card { margin: -28px 12px 0; padding: 18px 18px; }
-  .hero-title { font-size: 1.35rem; }
-  .success-big { font-size: 1.45rem; }
-  .logo { font-size: 2rem; }
-  /* Gateway expiry/CVV stack instead of squeezing side by side. */
   .field-row { flex-direction: column; }
   .field-row > div { flex: 1 1 auto; }
-  .gateway-card, .cart-box, .order-box { padding: 22px 18px; }
+  .gateway-card, .cart-box { padding: 22px 18px; }
+  .receipt-card { padding: 28px 18px 24px; }
   .tabs { border-radius: 16px; }
   .tab { flex: 1 1 100px; }
+  .btn-block { min-height: 52px; }
+  footer { padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px)); }
+  main { padding-bottom: calc(48px + env(safe-area-inset-bottom, 0px)); }
 }
-/* Ultra-narrow / high-zoom (effective ~180-320px CSS width: 360px phone at
-   150-200% zoom, small desktop window zoomed). Everything must still fit. */
+/* Ultra-narrow / high-zoom (effective ~180-320px CSS width: 360px phone
+   at 150-200% zoom). Everything must still fit — cover shrinks, text
+   wraps, nothing pokes past the card. */
 @media (max-width: 360px) {
   main { padding: 20px 10px 40px; }
-  .demo-banner { font-size: 0.85rem; padding: 10px 10px; }
-  .book-card, .cart-box, .order-box { padding: 20px 14px; }
-  .gateway-card { padding: 20px 14px; }
-  .hero-card { margin: -24px 8px 0; padding: 16px 12px; }
-  .hero-title { font-size: 1.2rem; }
-  .book-info h1 { font-size: 1.25rem; }
+  header { padding: 12px 14px; }
+  .logo { font-size: 20px; }
+  .demo-pill { font-size: 0.78rem; padding: 5px 10px; }
+  .pay-card, .cart-box, .gateway-card { padding: 20px 14px; }
+  .receipt-card { padding: 24px 12px 20px; }
+  .cover { width: 168px; }
+  .cover-title { font-size: 1.35rem; }
   .price { font-size: 1.6rem; }
+  .price--lg { font-size: 1.9rem; }
   .btn--lg { padding: 12px 16px; font-size: 0.98rem; }
-  .success-banner { padding: 28px 14px; }
-  .success-big { font-size: 1.25rem; }
+  .receipt-card h2 { font-size: 1.4rem; }
   footer { padding: 20px 10px 32px; }
 }
 /* ALL motion off under prefers-reduced-motion. */
@@ -699,34 +382,14 @@ footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 2
   }
 }
 
-/* ---------- Mobile experience (2026-12-02, creative agent 8) ----------
-   Thumb-friendly checkout. Deliberately NO bottom navigation here:
-   this is a single payment flow, and a nav bar would pull the reader
-   away mid-checkout. The thumb-reachable action is the pay button
-   itself — already a full-width block button — now with a 52px
-   minimum height and safe-area clearance on phones. Builds on the
-   2026-12-02 responsive-fit fix (stacked .actions, stacked
-   .field-row, wrapped buttons, overflow-x:clip) — nothing there
-   is changed. */
-@media (max-width: 520px) {
-  /* The checkout / pay buttons are .btn-block already; make sure the
-     medium one (Proceed to Checkout) is a full 52px thumb target too. */
-  .btn-block { min-height: 52px; }
-  /* Safe-area clearance so the footer and the last button never sit
-     under the phone's home indicator / gesture bar. */
-  footer { padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px)); }
-  main { padding-bottom: calc(48px + env(safe-area-inset-bottom, 0px)); }
-}
-
 /* Skip link (keyboard users): visible on focus, first in tab order. */
-.skip-link{position:absolute;left:1rem;top:-100%;z-index:200;background:#0f3d2e;color:#F4F7F3;padding:.75rem 1rem;border-radius:4px;font-weight:600;text-decoration:none}
-.skip-link:focus{top:.5rem;outline:3px solid #8a5a12;outline-offset:2px}
+.skip-link{position:absolute;left:1rem;top:-100%;z-index:200;background:#0e2a22;color:#F4F7F3;padding:.75rem 1rem;border-radius:4px;font-weight:600;text-decoration:none}
+.skip-link:focus{top:.5rem;outline:3px solid var(--focus-ring-dark);outline-offset:2px}
 
 /* ============================================================
-   MICRO-INTERACTIONS (2026-12-02, agent 6) — loading and
-   success feedback. Tasteful, fast (150–300ms), transform +
-   opacity only. Covered by the prefers-reduced-motion
-   kill-switch above: everything snaps to its final state.
+   MICRO-INTERACTIONS — loading and success feedback. Tasteful,
+   fast (150–300ms), transform + opacity only. Covered by the
+   prefers-reduced-motion kill-switch above.
    ============================================================ */
 /* In-button loading state: disabled look + a 16px spinner, label
    stays visible ("Processing demo payment…"). Apply `.btn-loading`
@@ -745,18 +408,18 @@ footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 2
 .toast {
   position: fixed; left: 1rem; right: 1rem; bottom: 1.5rem; z-index: 130;
   margin: 0 auto; max-width: 28rem; display: flex; align-items: flex-start; gap: 0.75rem;
-  background: var(--paper); color: var(--ink);
+  background: var(--surface); color: var(--text);
   border: 1px solid var(--border); border-left: 3px solid var(--pine);
-  border-radius: 12px; box-shadow: var(--shadow-lift);
+  border-radius: 12px; box-shadow: var(--shadow-lg);
   padding: 0.875rem 1rem; font-size: 0.95rem; line-height: 1.45;
   animation: toast-in 250ms ease both;
 }
-.toast--success { border-left-color: #276b3f; }
+.toast--success { border-left-color: var(--ok); }
 .toast--leaving { animation: toast-out 200ms ease both; }
 .toast-check {
   display: inline-flex; align-items: center; justify-content: center;
   width: 20px; height: 20px; flex: none; border-radius: 50%;
-  background: #276b3f; color: #fff;
+  background: var(--ok); color: #fff;
 }
 .toast-check::before {
   content: ""; width: 5px; height: 10px;
