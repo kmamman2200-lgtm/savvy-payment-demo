@@ -5,10 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="SAVVY Publications — SSLCommerz demo checkout for Vocab Savvy, ৳250 BDT. Demo only, no real payment.">
 <meta name="theme-color" content="#0E2A22">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="images/og/og-home.jpg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SAVVY Publications">
+<meta property="og:title" content="SAVVY Publications — SSLCommerz Demo Checkout">
+<meta property="og:description" content="Demo only — see how checkout works for Vocab Savvy, ৳250 BDT. No real payment, no real order, no book unlock.">
+<meta property="og:url" content="https://kmamman2200-lgtm.github.io/savvy-payment-demo/">
+<meta property="og:image" content="https://kmamman2200-lgtm.github.io/savvy-payment-demo/images/og/og-home.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SAVVY Publications — Read SAVVY books anywhere, even offline, over a snowy mountain peak at dawn">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SAVVY Publications — SSLCommerz Demo Checkout">
+<meta name="twitter:description" content="Demo only — see how checkout works for Vocab Savvy, ৳250 BDT. No real payment, no real order, no book unlock.">
+<meta name="twitter:image" content="https://kmamman2200-lgtm.github.io/savvy-payment-demo/images/og/og-home.jpg">
 <!-- PAYMENT DEMO REBUILD 2026-12-02: the same bookstore, paying. Rebuilt
      inside the demo reader's visual system — dark pine header, warm ivory
      page, gold hairline, Noto Serif Bengali display + Noto Sans Bengali UI.
-     One page, one column: cover whole and uncropped on the left, price +
+     One page, one column: the reader's real portrait cover on the left, price +
      what you get on the right, name/email, one button. The DEMO warning is
      one small pill top-right in site colours; the rust-red full-width bar
      and the second DEMO banner are gone. Glacier photo, hero photo, nature
@@ -32,23 +47,35 @@
 </header>
 
 <main id="main">
+  <!-- STEP INDICATOR: 1 Book → 2 Checkout → 3 Gateway. The current step
+       is highlighted by app.js updateSteps() on every view change; on the
+       success view all three steps show as done. -->
+  <nav class="steps" aria-label="Checkout steps / চেকআউট ধাপ">
+    <ol>
+      <li data-step="book" class="is-current" aria-current="step"><span class="step-num" aria-hidden="true">1</span><span class="step-label">Book / বই</span></li>
+      <li data-step="checkout"><span class="step-num" aria-hidden="true">2</span><span class="step-label">Checkout / চেকআউট</span></li>
+      <li data-step="gateway"><span class="step-num" aria-hidden="true">3</span><span class="step-label">Gateway / গেটওয়ে</span></li>
+    </ol>
+  </nav>
+
   <!-- ============ VIEW: BOOK ============ -->
   <section id="view-book" class="view">
     <div class="pay-card">
       <div class="cover" role="img" aria-label="Vocab Savvy sample book cover">
-        <img class="cover-photo" src="images/nature-v2/green-hill-valley-reader.jpg" alt="" width="2240" height="1120" decoding="async">
+        <span class="cover-label">Sample excerpt</span>
         <span class="cover-title">Vocab<br>Savvy</span>
-        <span class="cover-sub">Sample Book</span>
+        <span class="cover-sub" lang="bn">শব্দ শিখি, ধীরে ধীরে</span>
         <span class="cover-imprint">SAVVY Publications</span>
       </div>
       <div class="pay-info">
         <p class="eyebrow">Sample Book / নমুনা বই</p>
-        <h1>Vocab Savvy</h1>
+        <h1 tabindex="-1">Vocab Savvy</h1>
         <p class="book-desc">A sample book, here only to show how checkout works.
           <br>নমুনা বই — শুধু চেকআউট দেখানোর জন্য।</p>
         <p class="price">৳250 <span class="price-note">BDT</span></p>
         <ul class="ticks" aria-label="What you get">
-          <li>Full eBook (PDF) / সম্পূর্ণ ইবুক (PDF)</li>
+          <li>Full eBook (PDF + EPUB) / সম্পূর্ণ ইবুক (PDF + EPUB)</li>
+          <li>Instant delivery after payment — demo only, no real delivery / পেমেন্টের পর তাৎক্ষণিক ডেলিভারি — ডেমো, আসল ডেলিভারি নয়</li>
           <li>Bangla + English / বাংলা + ইংরেজি</li>
           <li>Demo receipt — no real order / ডেমো রসিদ — আসল অর্ডার নয়</li>
         </ul>
@@ -75,30 +102,46 @@
 
   <!-- ============ VIEW: CHECKOUT — Moment 3, the pay moment ============ -->
   <section id="view-checkout" class="view" hidden>
-    <h2>Checkout / চেকআউট</h2>
+    <h2 tabindex="-1">Checkout / চেকআউট</h2>
     <div class="pay-card">
       <div class="cover" role="img" aria-label="Vocab Savvy sample book cover">
-        <img class="cover-photo" src="images/nature-v2/green-hill-valley-reader.jpg" alt="" width="2240" height="1120" decoding="async">
+        <span class="cover-label">Sample excerpt</span>
         <span class="cover-title">Vocab<br>Savvy</span>
-        <span class="cover-sub">Sample Book</span>
+        <span class="cover-sub" lang="bn">শব্দ শিখি, ধীরে ধীরে</span>
         <span class="cover-imprint">SAVVY Publications</span>
       </div>
       <div class="pay-info">
         <p class="eyebrow">Vocab Savvy — Sample Book</p>
         <p class="price price--lg">৳250 <span class="price-note">BDT</span></p>
         <ul class="ticks" aria-label="What you get">
-          <li>Full eBook (PDF) / সম্পূর্ণ ইবুক (PDF)</li>
+          <li>Full eBook (PDF + EPUB) / সম্পূর্ণ ইবুক (PDF + EPUB)</li>
+          <li>Instant delivery after payment — demo only, no real delivery / পেমেন্টের পর তাৎক্ষণিক ডেলিভারি — ডেমো, আসল ডেলিভারি নয়</li>
           <li>Bangla + English / বাংলা + ইংরেজি</li>
           <li>Demo receipt — no real order / ডেমো রসিদ — আসল অর্ডার নয়</li>
         </ul>
-        <label class="field-label" for="buyer-name">Your name / আপনার নাম</label>
-        <input id="buyer-name" type="text" placeholder="e.g. Amman" autocomplete="name">
-        <label class="field-label" for="buyer-email">Email / ইমেইল</label>
-        <input id="buyer-email" type="email" placeholder="you@example.com" autocomplete="email">
-        <div class="actions">
-          <button class="btn btn-primary btn--lg btn-block" id="btn-pay-gateway">Pay ৳250 with SSLCommerz</button>
-          <button class="btn btn-ghost btn--md" id="btn-back-book">← Back to Book</button>
+        <!-- ORDER MATHS: Book ৳250 + Delivery (eBook) ৳0 = Total ৳250 BDT. -->
+        <div class="order-maths" aria-label="Order summary / অর্ডার বিবরণ">
+          <div class="cart-row"><span>Book / বই — Vocab Savvy</span><span>৳250</span></div>
+          <div class="cart-row"><span>Delivery (eBook) / ডেলিভারি (ইবুক)</span><span>৳0</span></div>
+          <div class="cart-row cart-total"><span>Total / মোট</span><span>৳250 BDT</span></div>
         </div>
+        <!-- CHECKOUT FORM: a real <form> — name + valid email are required
+             before Pay enables (validated in app.js, inline errors below
+             each field). Name/email are used only for this demo receipt
+             display; they are never sent anywhere. -->
+        <form id="checkout-form" novalidate>
+        <label class="field-label" for="buyer-name">Your name / আপনার নাম</label>
+        <input id="buyer-name" type="text" placeholder="e.g. Amman" autocomplete="name" required aria-describedby="buyer-name-error" aria-invalid="false">
+        <p class="field-error" id="buyer-name-error" hidden>Please enter your name. / আপনার নাম লিখুন।</p>
+        <label class="field-label" for="buyer-email">Email / ইমেইল</label>
+        <input id="buyer-email" type="email" placeholder="you@example.com" autocomplete="email" required aria-describedby="buyer-email-error" aria-invalid="false">
+        <p class="field-error" id="buyer-email-error" hidden>Please enter a valid email, e.g. you@example.com / সঠিক ইমেইল লিখুন।</p>
+        <div class="actions">
+          <button type="submit" class="btn btn-primary btn--lg btn-block" id="btn-pay-gateway" disabled>Pay ৳250 with SSLCommerz (DEMO)</button>
+          <button type="button" class="btn btn-ghost btn--md" id="btn-back-book">← Back to Book</button>
+        </div>
+        <p class="note" id="pay-hint">Enter your name and a valid email above to continue to the demo gateway.</p>
+        </form>
         <p class="note">Next you'll see the demo gateway page. No real money will be taken — this is only a practice run.</p>
       </div>
     </div>
@@ -106,7 +149,7 @@
 
   <!-- ============ VIEW: GATEWAY ============ -->
   <section id="view-gateway" class="view" hidden>
-    <h2>Demo gateway / ডেমো গেটওয়ে</h2>
+    <h2 tabindex="-1">Demo gateway / ডেমো গেটওয়ে</h2>
     <div class="gateway-card">
       <div class="gateway-head">
         <div class="gateway-logo">SSLCommerz</div>
@@ -114,6 +157,7 @@
       </div>
       <p class="gateway-merchant">Merchant: <strong>SAVVY Publications (DEMO)</strong></p>
       <p class="gateway-amount">Amount to pay: <strong>৳250 BDT</strong></p>
+      <p class="gateway-buyer">Paying as (demo only): <strong id="gateway-buyer-name"></strong> · <span id="gateway-buyer-email"></span></p>
 
       <div class="tabs">
         <button class="tab active" data-method="card">Card / কার্ড</button>
@@ -155,22 +199,22 @@
   <section id="view-success" class="view" hidden>
     <div class="receipt-card">
       <div class="cover cover--small" role="img" aria-label="Vocab Savvy sample book cover">
-        <img class="cover-photo" src="images/nature-v2/green-hill-valley-reader.jpg" alt="" width="2240" height="1120" decoding="async">
+        <span class="cover-label">Sample excerpt</span>
         <span class="cover-title">Vocab<br>Savvy</span>
-        <span class="cover-sub">Sample Book</span>
+        <span class="cover-sub" lang="bn">শব্দ শিখি, ধীরে ধীরে</span>
         <span class="cover-imprint">SAVVY Publications</span>
       </div>
-      <h2>Your copy of Vocab Savvy is ready</h2>
+      <h2 tabindex="-1">Thank you — your demo receipt is ready</h2>
       <p class="receipt-sub">Demo receipt — no real money was taken, no real payment was made, and the book was not unlocked.
         <br>ডেমো রসিদ — কোনো আসল টাকা যায়নি, কোনো আসল পেমেন্ট হয়নি, বই আনলক হয়নি।</p>
       <div class="receipt-rows">
         <div class="cart-row"><span>Book / বই</span><span>Vocab Savvy — Sample Book</span></div>
         <div class="cart-row"><span>Amount / টাকা</span><span>৳250 BDT (DEMO)</span></div>
         <div class="cart-row"><span>Method / মাধ্যম</span><span id="receipt-method">Test Card (DEMO)</span></div>
-        <div class="cart-row"><span>Transaction ID</span><span>DEMO-000000</span></div>
+        <div class="cart-row"><span>Transaction ID</span><span id="receipt-txn">—</span></div>
       </div>
-      <a class="btn btn-primary btn--lg btn-block" href="https://kmamman2200-lgtm.github.io/savvy-ebook-reader/" target="_blank" rel="noreferrer">Start reading — পড়া শুরু করুন</a>
-      <p class="note">Opens the free SAVVY reader demo in a new tab. / ফ্রি SAVVY রিডার ডেমো নতুন ট্যাবে খুলবে।</p>
+      <a class="btn btn-primary btn--lg btn-block" href="https://kmamman2200-lgtm.github.io/savvy-ebook-reader/#library" target="_blank" rel="noreferrer">Start reading — পড়া শুরু করুন</a>
+      <p class="note">Opens the free SAVVY reader demo in a new tab, at the sample shelf — tap “Open this book” on the Vocab Savvy card to start reading the sample. A direct link into the book is not possible in this static demo: the reader saves the sample in your own browser first, so there is no fixed sample link to open. Demo only — the book was not unlocked. / ফ্রি SAVVY রিডার ডেমো নতুন ট্যাবে খুলবে, নমুনা বইয়ের তাকে — Vocab Savvy কার্ডে “Open this book” চাপলেই নমুনা পড়া শুরু হবে।</p>
     </div>
   </section>
 </main>
