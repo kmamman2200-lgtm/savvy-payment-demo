@@ -28,10 +28,8 @@
    All text sits on solid surfaces (paper / ice / pine), never on a busy
    photo area. The hero photo carries no text on it at all — its caption
    is a solid ivory card overlapping the frame's lower edge.
-   IMAGE GAP (2026-12-02): images/nature-v2/ (hills, snowy ridge, mountain
-   lake, human silhouettes) was not delivered yet. The hero currently uses
-   the existing images/misty-forest-hero.jpg as a placeholder. When the
-   v2 images land, swap the hero <img> src and update this note.
+   V2 images live in images/nature-v2/; the hero uses
+   images/nature-v2/snow-peak-hiker-hero.jpg.
    ========================================================================== */
 :root {
   --pine: #0f3d2e;          /* deep pine */
