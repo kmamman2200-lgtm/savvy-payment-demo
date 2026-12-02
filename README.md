@@ -26,8 +26,11 @@ followed by a demo success screen.
 ## Files
 
 - `index.html` — book page, checkout, demo gateway, and demo success views
-- `styles.css` — emerald/ivory design (Deep Forest Emerald `#102B24`, Rich Emerald
-  `#174C3A`, Warm Ivory `#F7F4EC`, Antique Brass `#B49A68`)
+- `styles.css` — nature-wallpaper design (misty forest / soft botanical, cool deep
+  greens + misty sage + soft stone/ivory, delicate low-contrast leaf wallpaper,
+  emerald accent). Measured WCAG AA contrast: ink 14.60:1, muted 6.96:1,
+  emerald 8.77:1, white-on-forest 12.16:1, demo banner 9.37:1 — all pass 4.5:1.
+  No images folder exists in this site, so the wallpaper is CSS/SVG only.
 - `app.js` — view switching and demo cart logic only
 
 ## Live demo
